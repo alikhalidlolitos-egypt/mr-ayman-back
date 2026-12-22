@@ -62,6 +62,23 @@
         </label>
       </div>
 
+      <h2 style="margin-top:16px;">الحروف العربي المتنططة في الخلفية</h2>
+      <div class="grid">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="bounceEnabled" style="width:auto; margin:0;" />
+          تفعيل الحروف العربي المتنططة في الخلفية
+        </label>
+        <label>لون الحروف العربي
+          <input type="color" id="bounceColor" value="#FFFFFF" />
+        </label>
+        <label>عدد الحروف (مثال: 24)
+          <input type="number" id="bounceCount" min="5" max="80" value="24" />
+        </label>
+        <label>الحروف العربي اللي تتنطط
+          <input type="text" id="bounceLetters" value="أبجدهوزحطيكلمنسعفصقرشتثخذضظغ" />
+        </label>
+      </div>
+
       <div class="actions">
         <button type="button" class="btn-save" id="saveSettingsBtn">حفظ الإعدادات والألوان</button>
         <button type="button" class="btn-cancel" id="resetColorsBtn">استعادة الألوان الافتراضية</button>
@@ -83,7 +100,7 @@
         <label>مدة الباقة
           <input type="text" id="pkgDuration" placeholder="مثال: شهر أو 4 حصص" />
         </label>
-        <label>سعر الباقة (بالجنيه) — 0 للمجاني
+        <label>سعر الباقة (بالجنيه) — 0 للمجاني بدون اشتراك
           <input type="number" id="pkgPrice" min="0" value="50" />
         </label>
         <label>عدد المشتركين (يمنع الحذف إذا أكبر من 0)
@@ -122,8 +139,9 @@
 
     <!-- 2) إضافة أو تعديل درس -->
     <section class="card">
-      <h2 id="lessonFormTitle">إضافة درس جديد (فيديو + غلاف + أسئلة)</h2>
+      <h2 id="lessonFormTitle">إضافة درس جديد (فيديو + غلاف من اللابتوب + أسئلة)</h2>
       <input type="hidden" id="editLessonId" />
+      <input type="hidden" id="lessonCoverDataUrl" />
       <div class="grid">
         <label>عنوان الدرس
           <input type="text" id="lessonTitle" placeholder="مثال: الدرس الأول - شرح القاعدة" />
@@ -142,9 +160,15 @@
         <label>رابط الفيديو (YouTube أو رابط مباشر)
           <input type="url" id="lessonVideoUrl" placeholder="https://..." />
         </label>
-        <label>رابط صورة الغلاف
+        <label>اختيار صورة الغلاف من اللابتوب
+          <input type="file" id="lessonCoverFile" accept="image/*" />
+        </label>
+        <label>أو رابط صورة الغلاف (اختياري)
           <input type="url" id="lessonCoverUrl" placeholder="https://..." />
         </label>
+      </div>
+      <div id="lessonCoverPreviewWrap" style="margin-bottom:10px; display:none;">
+        <img id="lessonCoverPreviewImg" alt="معاينة غلاف الدرس" style="max-height:140px; border:2px solid #7C3AED;" />
       </div>
       <label>أسئلة الدرس (اكتب كل سؤال في سطر)
         <textarea id="lessonQuestions" rows="3" placeholder="س1: ...&#10;س2: ..."></textarea>
@@ -201,6 +225,46 @@
         </table>
       </div>
     </section>
+
+    <!-- طلاب المشتركين (منفصل عن طلبات الاشتراك) -->
+    <section class="card">
+      <h2>طلاب المشتركين</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>التليفون</th>
+              <th>الباقة</th>
+              <th>آخر مذاكرة</th>
+              <th>أيام الاستمرارية</th>
+            </tr>
+          </thead>
+          <tbody id="enrolledStudentsTbody">
+            <tr><td colspan="5">لا يوجد طلاب مشتركين مسجلين بعد.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- مربعات الإحصائيات المنفصلة تحت خالص -->
+    <section class="card">
+      <h2>إحصائيات الطلاب</h2>
+      <div class="grid">
+        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
+          <div style="color:#C4B5FD; font-weight:700;">عدد الطلاب</div>
+          <div id="adminStatStudents" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
+        </div>
+        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
+          <div style="color:#C4B5FD; font-weight:700;">ذاكر اليوم</div>
+          <div id="adminStatToday" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
+        </div>
+        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
+          <div style="color:#C4B5FD; font-weight:700;">طلاب مستمرين</div>
+          <div id="adminStatConsistent" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script type="module">
@@ -233,6 +297,11 @@
     const toolbarColorEl = document.getElementById("toolbarColor");
     const navbarColorEl = document.getElementById("navbarColor");
     const hoverColorEl = document.getElementById("hoverColor");
+
+    const bounceEnabledEl = document.getElementById("bounceEnabled");
+    const bounceColorEl = document.getElementById("bounceColor");
+    const bounceCountEl = document.getElementById("bounceCount");
+    const bounceLettersEl = document.getElementById("bounceLetters");
     const settingsStatus = document.getElementById("settingsStatus");
 
     onValue(ref(db, "settings"), (snap) => {
@@ -252,6 +321,13 @@
         toolbarColorEl.value = s.theme.toolbarColor || "#000000";
         navbarColorEl.value = s.theme.navbarColor || "#000000";
         hoverColorEl.value = s.theme.hoverColor || "#A78BFA";
+      }
+
+      if (s.bouncingLetters) {
+        bounceEnabledEl.checked = Boolean(s.bouncingLetters.enabled);
+        bounceColorEl.value = s.bouncingLetters.color || "#FFFFFF";
+        bounceCountEl.value = s.bouncingLetters.count || 24;
+        bounceLettersEl.value = s.bouncingLetters.letters || "أبجدهوزحطيكلمنسعفصقرشتثخذضظغ";
       }
     });
 
@@ -281,6 +357,12 @@
             toolbarColor: toolbarColorEl.value,
             navbarColor: navbarColorEl.value,
             hoverColor: hoverColorEl.value
+          },
+          bouncingLetters: {
+            enabled: bounceEnabledEl.checked,
+            color: bounceColorEl.value,
+            count: Number(bounceCountEl.value) || 24,
+            letters: bounceLettersEl.value.trim() || "أبجدهوزحطيكلمنسعفصقرشتثخذضظغ"
           }
         });
         settingsStatus.textContent = "تم حفظ الإعدادات والألوان بنجاح.";
@@ -302,6 +384,7 @@
     const lessonPackageSelect = document.getElementById("lessonPackageSelect");
 
     let packagesMap = {};
+    let lessonsMap = {};
 
     function resetPkgForm() {
       editPkgIdEl.value = "";
@@ -403,12 +486,19 @@
           await update(ref(db, `packages/${id}`), { active: !isActive });
         };
 
+        // حذف الباقة مع حذف الدروس والأسئلة التابعة لها
         tr.querySelector(`[data-pdel="${id}"]`).onclick = async () => {
           if ((Number(pkg.enrolledCount) || 0) > 0) {
             alert("لا يمكن حذف الباقة لوجود مشتركين عليها؛ يمكنك إيقافها بدلًا من حذفها.");
             return;
           }
-          if (confirm("هل تريد حذف هذه الباقة نهائيًا؟")) {
+          if (confirm("هل تريد حذف هذه الباقة وكل الدروس والأسئلة التابعة لها نهائيًا؟")) {
+            const linkedLessonIds = Object.entries(lessonsMap)
+              .filter(([, l]) => l.packageId === id)
+              .map(([lid]) => lid);
+            for (const lid of linkedLessonIds) {
+              await remove(ref(db, `lessons/${lid}`));
+            }
             await remove(ref(db, `packages/${id}`));
           }
         };
@@ -418,19 +508,39 @@
     });
 
     const editLessonIdEl = document.getElementById("editLessonId");
+    const lessonCoverDataUrlEl = document.getElementById("lessonCoverDataUrl");
     const lessonTitleEl = document.getElementById("lessonTitle");
     const lessonGradeEl = document.getElementById("lessonGrade");
     const lessonDurationEl = document.getElementById("lessonDuration");
     const lessonVideoUrlEl = document.getElementById("lessonVideoUrl");
+    const lessonCoverFileEl = document.getElementById("lessonCoverFile");
     const lessonCoverUrlEl = document.getElementById("lessonCoverUrl");
+    const lessonCoverPreviewWrap = document.getElementById("lessonCoverPreviewWrap");
+    const lessonCoverPreviewImg = document.getElementById("lessonCoverPreviewImg");
     const lessonQuestionsEl = document.getElementById("lessonQuestions");
     const lessonFormTitleEl = document.getElementById("lessonFormTitle");
     const cancelLessonEditBtn = document.getElementById("cancelLessonEditBtn");
     const lessonStatusEl = document.getElementById("lessonStatus");
     const lessonsTbody = document.getElementById("lessonsTbody");
 
+    lessonCoverFileEl.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        lessonCoverDataUrlEl.value = dataUrl;
+        lessonCoverPreviewImg.src = dataUrl;
+        lessonCoverPreviewWrap.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    };
+
     function resetLessonForm() {
       editLessonIdEl.value = "";
+      lessonCoverDataUrlEl.value = "";
+      lessonCoverFileEl.value = "";
+      lessonCoverPreviewWrap.style.display = "none";
       lessonTitleEl.value = "";
       lessonGradeEl.value = "";
       lessonPackageSelect.value = "";
@@ -438,7 +548,7 @@
       lessonVideoUrlEl.value = "";
       lessonCoverUrlEl.value = "";
       lessonQuestionsEl.value = "";
-      lessonFormTitleEl.textContent = "إضافة درس جديد (فيديو + غلاف + أسئلة)";
+      lessonFormTitleEl.textContent = "إضافة درس جديد (فيديو + غلاف من اللابتوب + أسئلة)";
       cancelLessonEditBtn.style.display = "none";
     }
 
@@ -453,6 +563,7 @@
       }
 
       const pkgId = lessonPackageSelect.value;
+      const finalCover = lessonCoverDataUrlEl.value.trim() || lessonCoverUrlEl.value.trim();
       const payload = {
         title,
         grade,
@@ -460,7 +571,7 @@
         packageTitle: pkgId && packagesMap[pkgId] ? packagesMap[pkgId].title : "",
         duration: lessonDurationEl.value.trim() || "غير محدد",
         videoUrl: lessonVideoUrlEl.value.trim(),
-        coverUrl: lessonCoverUrlEl.value.trim(),
+        coverUrl: finalCover,
         questions: lessonQuestionsEl.value.trim()
       };
 
@@ -481,6 +592,7 @@
 
     onValue(ref(db, "lessons"), (snap) => {
       const data = snap.val() || {};
+      lessonsMap = data;
       lessonsTbody.innerHTML = "";
       const entries = Object.entries(data);
 
@@ -518,7 +630,14 @@
           lessonPackageSelect.value = lesson.packageId || "";
           lessonDurationEl.value = lesson.duration || "";
           lessonVideoUrlEl.value = lesson.videoUrl || "";
-          lessonCoverUrlEl.value = lesson.coverUrl || "";
+          lessonCoverUrlEl.value = (lesson.coverUrl || "").startsWith("data:") ? "" : (lesson.coverUrl || "");
+          lessonCoverDataUrlEl.value = (lesson.coverUrl || "").startsWith("data:") ? lesson.coverUrl : "";
+          if (lesson.coverUrl) {
+            lessonCoverPreviewImg.src = lesson.coverUrl;
+            lessonCoverPreviewWrap.style.display = "block";
+          } else {
+            lessonCoverPreviewWrap.style.display = "none";
+          }
           lessonQuestionsEl.value = lesson.questions || "";
           lessonFormTitleEl.textContent = `تعديل الدرس: ${lesson.title || ""}`;
           cancelLessonEditBtn.style.display = "inline-flex";
@@ -574,6 +693,36 @@
           }
         };
         ordersTbody.appendChild(tr);
+      });
+    });
+
+    const enrolledStudentsTbody = document.getElementById("enrolledStudentsTbody");
+    onValue(ref(db, "students"), (snap) => {
+      const data = snap.val() || {};
+      const entries = Object.values(data);
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("adminStatStudents").textContent = entries.length;
+      document.getElementById("adminStatToday").textContent = entries.filter((st) => st.lastStudyDate === todayStr || (st.studyDays && st.studyDays[todayStr])).length;
+      document.getElementById("adminStatConsistent").textContent = entries.filter((st) => (Number(st.streakDays) || Object.keys(st.studyDays || {}).length) >= 2).length;
+
+      enrolledStudentsTbody.innerHTML = "";
+      if (!entries.length) {
+        enrolledStudentsTbody.innerHTML = `<tr><td colspan="5">لا يوجد طلاب مشتركين مسجلين بعد.</td></tr>`;
+        return;
+      }
+
+      entries.forEach((st) => {
+        const daysCount = Number(st.streakDays) || Object.keys(st.studyDays || {}).length || 1;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${st.name || st.email || "طالب"}</td>
+          <td>${st.phone || "-"}</td>
+          <td>${st.packageTitle || "-"}</td>
+          <td>${st.lastStudyDate || "-"}</td>
+          <td>${daysCount} يوم</td>
+        `;
+        enrolledStudentsTbody.appendChild(tr);
       });
     });
   </script>

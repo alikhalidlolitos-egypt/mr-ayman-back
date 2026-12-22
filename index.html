@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة - منصة أيمن أبو سديرة</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0;">لوحة إدارة منصة أيمن أبو سديرة</h1>
+        <small style="color:#A78BFA;">قاعدة البيانات: mr-ayman-b6d05 (سنغافورة)</small>
+      </div>
+      <a href="index.html" class="link-btn btn-back">واجهة الطالب</a>
+    </div>
+
+    <!-- إعدادات المنصة والتحويل وألوان الويب سايت -->
+    <section class="card">
+      <h2>إعدادات المنصة وبيانات التحويل</h2>
+      <div class="grid">
+        <label>اسم المنصة
+          <input type="text" id="platformName" value="منصة أيمن أبو سديرة" />
+        </label>
+        <label>الوصف المختصر
+          <input type="text" id="subtitle" value="بوابة الطالب التعليمية" />
+        </label>
+        <label>رقم استلام الطلبات (واتساب دولي)
+          <input type="text" id="whatsappPhone" value="201143200302" />
+        </label>
+        <label>رقم التحويل (إنستا باي)
+          <input type="text" id="instapayNumber" placeholder="أدخل رقم التحويل" />
+        </label>
+        <label>اسم المستفيد
+          <input type="text" id="instapayName" value="أستاذ أيمن أبو سديرة" />
+        </label>
+      </div>
+
+      <h2 style="margin-top:16px;">تحكم كامل في ألوان الموقع</h2>
+      <div class="grid">
+        <label>اللون الأساسي (بدل البنفسجي)
+          <input type="color" id="primaryColor" value="#7C3AED" />
+        </label>
+        <label>اللون الثانوي / التمييز
+          <input type="color" id="secondaryColor" value="#A78BFA" />
+        </label>
+        <label>لون الخلفية الداكنة (بدل الأسود)
+          <input type="color" id="darkBgColor" value="#000000" />
+        </label>
+        <label>لون السطح الفاتح (بدل الأبيض)
+          <input type="color" id="lightSurfaceColor" value="#FFFFFF" />
+        </label>
+        <label>لون التول بار العلوي
+          <input type="color" id="toolbarColor" value="#000000" />
+        </label>
+        <label>لون النافيجيشن بار
+          <input type="color" id="navbarColor" value="#000000" />
+        </label>
+        <label>لون الهوفر (Hover)
+          <input type="color" id="hoverColor" value="#A78BFA" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-save" id="saveSettingsBtn">حفظ الإعدادات والألوان</button>
+        <button type="button" class="btn-cancel" id="resetColorsBtn">استعادة الألوان الافتراضية</button>
+      </div>
+      <p id="settingsStatus" style="margin-top:8px; color:#A78BFA; font-weight:700;"></p>
+    </section>
+
+    <!-- 1) إضافة أو تعديل باقة -->
+    <section class="card">
+      <h2 id="pkgFormTitle">إضافة باقة جديدة</h2>
+      <input type="hidden" id="editPkgId" />
+      <div class="grid">
+        <label>عنوان الباقة
+          <input type="text" id="pkgTitle" placeholder="مثال: باقة المراجعة النهائية" />
+        </label>
+        <label>المرحلة / السنة
+          <input type="text" id="pkgGrade" placeholder="مثال: تالتة ثانوي" />
+        </label>
+        <label>مدة الباقة
+          <input type="text" id="pkgDuration" placeholder="مثال: شهر أو 4 حصص" />
+        </label>
+        <label>سعر الباقة (بالجنيه) — 0 للمجاني
+          <input type="number" id="pkgPrice" min="0" value="50" />
+        </label>
+        <label>عدد المشتركين (يمنع الحذف إذا أكبر من 0)
+          <input type="number" id="pkgEnrolled" min="0" value="0" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-save" id="savePkgBtn">حفظ الباقة</button>
+        <button type="button" class="btn-cancel" id="cancelPkgEditBtn" style="display:none;">إلغاء التعديل</button>
+      </div>
+      <p id="pkgStatus" style="margin-top:8px; color:#4ADE80; font-weight:700;"></p>
+    </section>
+
+    <!-- جدول الباقات -->
+    <section class="card">
+      <h2>الباقات المسجلة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الباقة</th>
+              <th>المرحلة</th>
+              <th>المدة</th>
+              <th>السعر</th>
+              <th>الحالة</th>
+              <th>المشتركين</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="packagesTbody">
+            <tr><td colspan="7">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2) إضافة أو تعديل درس -->
+    <section class="card">
+      <h2 id="lessonFormTitle">إضافة درس جديد (فيديو + غلاف + أسئلة)</h2>
+      <input type="hidden" id="editLessonId" />
+      <div class="grid">
+        <label>عنوان الدرس
+          <input type="text" id="lessonTitle" placeholder="مثال: الدرس الأول - شرح القاعدة" />
+        </label>
+        <label>المرحلة / السنة
+          <input type="text" id="lessonGrade" placeholder="مثال: تالتة ثانوي" />
+        </label>
+        <label>تابعة لباقة (اختياري)
+          <select id="lessonPackageSelect">
+            <option value="">درس مستقل / عام</option>
+          </select>
+        </label>
+        <label>مدة الدرس
+          <input type="text" id="lessonDuration" placeholder="مثال: 35 دقيقة" />
+        </label>
+        <label>رابط الفيديو (YouTube أو رابط مباشر)
+          <input type="url" id="lessonVideoUrl" placeholder="https://..." />
+        </label>
+        <label>رابط صورة الغلاف
+          <input type="url" id="lessonCoverUrl" placeholder="https://..." />
+        </label>
+      </div>
+      <label>أسئلة الدرس (اكتب كل سؤال في سطر)
+        <textarea id="lessonQuestions" rows="3" placeholder="س1: ...&#10;س2: ..."></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn-save" id="saveLessonBtn">حفظ الدرس</button>
+        <button type="button" class="btn-cancel" id="cancelLessonEditBtn" style="display:none;">إلغاء التعديل</button>
+      </div>
+      <p id="lessonStatus" style="margin-top:8px; color:#4ADE80; font-weight:700;"></p>
+    </section>
+
+    <!-- جدول الدروس -->
+    <section class="card">
+      <h2>الدروس المسجلة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الدرس</th>
+              <th>المرحلة</th>
+              <th>الباقة</th>
+              <th>المدة</th>
+              <th>الفيديو / الغلاف</th>
+              <th>الأسئلة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="lessonsTbody">
+            <tr><td colspan="7">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- طلبات الاشتراك الواردة -->
+    <section class="card">
+      <h2>طلبات الاشتراك الواردة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>تليفون الطالب</th>
+              <th>تليفون ولي الأمر</th>
+              <th>الباقة والمبلغ</th>
+              <th>الإيصال</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTbody">
+            <tr><td colspan="7">لا توجد طلبات حتى الآن.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAB7E4H7C_erZcgz4MSpJkwQ7r1UeQhIRk",
+      authDomain: "mr-ayman-b6d05.firebaseapp.com",
+      databaseURL: "https://mr-ayman-b6d05-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "mr-ayman-b6d05",
+      storageBucket: "mr-ayman-b6d05.firebasestorage.app",
+      messagingSenderId: "221370185128",
+      appId: "1:221370185128:web:c9d785f2d9a080426dd99d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const platformNameInput = document.getElementById("platformName");
+    const subtitleInput = document.getElementById("subtitle");
+    const whatsappPhoneInput = document.getElementById("whatsappPhone");
+    const instapayNumberInput = document.getElementById("instapayNumber");
+    const instapayNameInput = document.getElementById("instapayName");
+
+    const primaryColorEl = document.getElementById("primaryColor");
+    const secondaryColorEl = document.getElementById("secondaryColor");
+    const darkBgColorEl = document.getElementById("darkBgColor");
+    const lightSurfaceColorEl = document.getElementById("lightSurfaceColor");
+    const toolbarColorEl = document.getElementById("toolbarColor");
+    const navbarColorEl = document.getElementById("navbarColor");
+    const hoverColorEl = document.getElementById("hoverColor");
+    const settingsStatus = document.getElementById("settingsStatus");
+
+    onValue(ref(db, "settings"), (snap) => {
+      const s = snap.val();
+      if (!s) return;
+      platformNameInput.value = s.platformName || "منصة أيمن أبو سديرة";
+      subtitleInput.value = s.subtitle || "بوابة الطالب التعليمية";
+      whatsappPhoneInput.value = s.whatsappPhone || "201143200302";
+      instapayNumberInput.value = s.instapayNumber || "";
+      instapayNameInput.value = s.instapayName || "أستاذ أيمن أبو سديرة";
+
+      if (s.theme) {
+        primaryColorEl.value = s.theme.primaryColor || "#7C3AED";
+        secondaryColorEl.value = s.theme.secondaryColor || "#A78BFA";
+        darkBgColorEl.value = s.theme.darkBgColor || "#000000";
+        lightSurfaceColorEl.value = s.theme.lightSurfaceColor || "#FFFFFF";
+        toolbarColorEl.value = s.theme.toolbarColor || "#000000";
+        navbarColorEl.value = s.theme.navbarColor || "#000000";
+        hoverColorEl.value = s.theme.hoverColor || "#A78BFA";
+      }
+    });
+
+    document.getElementById("resetColorsBtn").onclick = () => {
+      primaryColorEl.value = "#7C3AED";
+      secondaryColorEl.value = "#A78BFA";
+      darkBgColorEl.value = "#000000";
+      lightSurfaceColorEl.value = "#FFFFFF";
+      toolbarColorEl.value = "#000000";
+      navbarColorEl.value = "#000000";
+      hoverColorEl.value = "#A78BFA";
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = async () => {
+      try {
+        await set(ref(db, "settings"), {
+          platformName: platformNameInput.value.trim() || "منصة أيمن أبو سديرة",
+          subtitle: subtitleInput.value.trim() || "بوابة الطالب التعليمية",
+          whatsappPhone: whatsappPhoneInput.value.replace(/\D/g, "") || "201143200302",
+          instapayNumber: instapayNumberInput.value.trim(),
+          instapayName: instapayNameInput.value.trim() || "أستاذ أيمن أبو سديرة",
+          theme: {
+            primaryColor: primaryColorEl.value,
+            secondaryColor: secondaryColorEl.value,
+            darkBgColor: darkBgColorEl.value,
+            lightSurfaceColor: lightSurfaceColorEl.value,
+            toolbarColor: toolbarColorEl.value,
+            navbarColor: navbarColorEl.value,
+            hoverColor: hoverColorEl.value
+          }
+        });
+        settingsStatus.textContent = "تم حفظ الإعدادات والألوان بنجاح.";
+      } catch (e) {
+        settingsStatus.textContent = "خطأ في الحفظ: " + e.message;
+      }
+    };
+
+    const editPkgIdEl = document.getElementById("editPkgId");
+    const pkgTitleEl = document.getElementById("pkgTitle");
+    const pkgGradeEl = document.getElementById("pkgGrade");
+    const pkgDurationEl = document.getElementById("pkgDuration");
+    const pkgPriceEl = document.getElementById("pkgPrice");
+    const pkgEnrolledEl = document.getElementById("pkgEnrolled");
+    const pkgFormTitleEl = document.getElementById("pkgFormTitle");
+    const cancelPkgEditBtn = document.getElementById("cancelPkgEditBtn");
+    const pkgStatusEl = document.getElementById("pkgStatus");
+    const packagesTbody = document.getElementById("packagesTbody");
+    const lessonPackageSelect = document.getElementById("lessonPackageSelect");
+
+    let packagesMap = {};
+
+    function resetPkgForm() {
+      editPkgIdEl.value = "";
+      pkgTitleEl.value = "";
+      pkgGradeEl.value = "";
+      pkgDurationEl.value = "";
+      pkgPriceEl.value = "50";
+      pkgEnrolledEl.value = "0";
+      pkgFormTitleEl.textContent = "إضافة باقة جديدة";
+      cancelPkgEditBtn.style.display = "none";
+    }
+
+    cancelPkgEditBtn.onclick = resetPkgForm;
+
+    document.getElementById("savePkgBtn").onclick = async () => {
+      const title = pkgTitleEl.value.trim();
+      const grade = pkgGradeEl.value.trim();
+      if (!title || !grade) {
+        pkgStatusEl.textContent = "من فضلك أدخل عنوان الباقة والمرحلة.";
+        return;
+      }
+
+      const price = Number(pkgPriceEl.value) || 0;
+      const payload = {
+        title,
+        grade,
+        duration: pkgDurationEl.value.trim() || "حسب المحتوى",
+        price,
+        isFree: price === 0,
+        enrolledCount: Number(pkgEnrolledEl.value) || 0
+      };
+
+      try {
+        if (editPkgIdEl.value) {
+          await update(ref(db, `packages/${editPkgIdEl.value}`), payload);
+          pkgStatusEl.textContent = "تم تعديل الباقة بنجاح.";
+        } else {
+          payload.active = true;
+          await set(push(ref(db, "packages")), payload);
+          pkgStatusEl.textContent = "تم إضافة الباقة بنجاح.";
+        }
+        resetPkgForm();
+      } catch (e) {
+        pkgStatusEl.textContent = "تعذّر حفظ الباقة: " + e.message;
+      }
+    };
+
+    onValue(ref(db, "packages"), (snap) => {
+      const data = snap.val() || {};
+      packagesMap = data;
+      packagesTbody.innerHTML = "";
+
+      const currentPkgSel = lessonPackageSelect.value;
+      lessonPackageSelect.innerHTML =
+        `<option value="">درس مستقل / عام</option>` +
+        Object.entries(data)
+          .map(([id, p]) => `<option value="${id}">${p.title || "باقة"} (${p.grade || ""})</option>`)
+          .join("");
+      lessonPackageSelect.value = currentPkgSel;
+
+      const entries = Object.entries(data);
+      if (!entries.length) {
+        packagesTbody.innerHTML = `<tr><td colspan="7">لا توجد باقات مسجلة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      entries.forEach(([id, pkg]) => {
+        const isActive = pkg.active !== false;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${pkg.title || "-"}</td>
+          <td>${pkg.grade || "-"}</td>
+          <td>${pkg.duration || "-"}</td>
+          <td>${Number(pkg.price) > 0 ? `${Number(pkg.price)} جنيه` : "مجاني"}</td>
+          <td><span class="${isActive ? "on" : "off"}">${isActive ? "شغال" : "موقوف"}</span></td>
+          <td>${Number(pkg.enrolledCount) || 0}</td>
+          <td>
+            <div class="actions">
+              <button type="button" class="btn-edit" data-pedit="${id}">تعديل</button>
+              <button type="button" class="btn-toggle" data-ptoggle="${id}">${isActive ? "إيقاف" : "تشغيل"}</button>
+              <button type="button" class="btn-del" data-pdel="${id}">حذف</button>
+            </div>
+          </td>
+        `;
+
+        tr.querySelector(`[data-pedit="${id}"]`).onclick = () => {
+          editPkgIdEl.value = id;
+          pkgTitleEl.value = pkg.title || "";
+          pkgGradeEl.value = pkg.grade || "";
+          pkgDurationEl.value = pkg.duration || "";
+          pkgPriceEl.value = pkg.price ?? 0;
+          pkgEnrolledEl.value = pkg.enrolledCount ?? 0;
+          pkgFormTitleEl.textContent = `تعديل الباقة: ${pkg.title || ""}`;
+          cancelPkgEditBtn.style.display = "inline-flex";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        tr.querySelector(`[data-ptoggle="${id}"]`).onclick = async () => {
+          await update(ref(db, `packages/${id}`), { active: !isActive });
+        };
+
+        tr.querySelector(`[data-pdel="${id}"]`).onclick = async () => {
+          if ((Number(pkg.enrolledCount) || 0) > 0) {
+            alert("لا يمكن حذف الباقة لوجود مشتركين عليها؛ يمكنك إيقافها بدلًا من حذفها.");
+            return;
+          }
+          if (confirm("هل تريد حذف هذه الباقة نهائيًا؟")) {
+            await remove(ref(db, `packages/${id}`));
+          }
+        };
+
+        packagesTbody.appendChild(tr);
+      });
+    });
+
+    const editLessonIdEl = document.getElementById("editLessonId");
+    const lessonTitleEl = document.getElementById("lessonTitle");
+    const lessonGradeEl = document.getElementById("lessonGrade");
+    const lessonDurationEl = document.getElementById("lessonDuration");
+    const lessonVideoUrlEl = document.getElementById("lessonVideoUrl");
+    const lessonCoverUrlEl = document.getElementById("lessonCoverUrl");
+    const lessonQuestionsEl = document.getElementById("lessonQuestions");
+    const lessonFormTitleEl = document.getElementById("lessonFormTitle");
+    const cancelLessonEditBtn = document.getElementById("cancelLessonEditBtn");
+    const lessonStatusEl = document.getElementById("lessonStatus");
+    const lessonsTbody = document.getElementById("lessonsTbody");
+
+    function resetLessonForm() {
+      editLessonIdEl.value = "";
+      lessonTitleEl.value = "";
+      lessonGradeEl.value = "";
+      lessonPackageSelect.value = "";
+      lessonDurationEl.value = "";
+      lessonVideoUrlEl.value = "";
+      lessonCoverUrlEl.value = "";
+      lessonQuestionsEl.value = "";
+      lessonFormTitleEl.textContent = "إضافة درس جديد (فيديو + غلاف + أسئلة)";
+      cancelLessonEditBtn.style.display = "none";
+    }
+
+    cancelLessonEditBtn.onclick = resetLessonForm;
+
+    document.getElementById("saveLessonBtn").onclick = async () => {
+      const title = lessonTitleEl.value.trim();
+      const grade = lessonGradeEl.value.trim();
+      if (!title || !grade) {
+        lessonStatusEl.textContent = "من فضلك أدخل عنوان الدرس والمرحلة.";
+        return;
+      }
+
+      const pkgId = lessonPackageSelect.value;
+      const payload = {
+        title,
+        grade,
+        packageId: pkgId,
+        packageTitle: pkgId && packagesMap[pkgId] ? packagesMap[pkgId].title : "",
+        duration: lessonDurationEl.value.trim() || "غير محدد",
+        videoUrl: lessonVideoUrlEl.value.trim(),
+        coverUrl: lessonCoverUrlEl.value.trim(),
+        questions: lessonQuestionsEl.value.trim()
+      };
+
+      try {
+        if (editLessonIdEl.value) {
+          await update(ref(db, `lessons/${editLessonIdEl.value}`), payload);
+          lessonStatusEl.textContent = "تم تعديل الدرس بنجاح.";
+        } else {
+          payload.active = true;
+          await set(push(ref(db, "lessons")), payload);
+          lessonStatusEl.textContent = "تم إضافة الدرس بنجاح.";
+        }
+        resetLessonForm();
+      } catch (e) {
+        lessonStatusEl.textContent = "تعذّر حفظ الدرس: " + e.message;
+      }
+    };
+
+    onValue(ref(db, "lessons"), (snap) => {
+      const data = snap.val() || {};
+      lessonsTbody.innerHTML = "";
+      const entries = Object.entries(data);
+
+      if (!entries.length) {
+        lessonsTbody.innerHTML = `<tr><td colspan="7">لا توجد دروس مسجلة حتى الآن.</td></tr>`;
+        return;
+      }
+
+      entries.forEach(([id, lesson]) => {
+        const qCount = (lesson.questions || "")
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean).length;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${lesson.title || "-"}</td>
+          <td>${lesson.grade || "-"}</td>
+          <td>${lesson.packageTitle || "مستقل"}</td>
+          <td>${lesson.duration || "-"}</td>
+          <td>${lesson.videoUrl ? "فيديو ✓" : "بدون فيديو"} / ${lesson.coverUrl ? "غلاف ✓" : "بدون غلاف"}</td>
+          <td>${qCount} سؤال</td>
+          <td>
+            <div class="actions">
+              <button type="button" class="btn-edit" data-ledit="${id}">تعديل</button>
+              <button type="button" class="btn-del" data-ldel="${id}">حذف</button>
+            </div>
+          </td>
+        `;
+
+        tr.querySelector(`[data-ledit="${id}"]`).onclick = () => {
+          editLessonIdEl.value = id;
+          lessonTitleEl.value = lesson.title || "";
+          lessonGradeEl.value = lesson.grade || "";
+          lessonPackageSelect.value = lesson.packageId || "";
+          lessonDurationEl.value = lesson.duration || "";
+          lessonVideoUrlEl.value = lesson.videoUrl || "";
+          lessonCoverUrlEl.value = lesson.coverUrl || "";
+          lessonQuestionsEl.value = lesson.questions || "";
+          lessonFormTitleEl.textContent = `تعديل الدرس: ${lesson.title || ""}`;
+          cancelLessonEditBtn.style.display = "inline-flex";
+          window.scrollTo({ top: document.body.scrollHeight / 2, behavior: "smooth" });
+        };
+
+        tr.querySelector(`[data-ldel="${id}"]`).onclick = async () => {
+          if (confirm("هل تريد حذف هذا الدرس نهائيًا؟")) {
+            await remove(ref(db, `lessons/${id}`));
+          }
+        };
+
+        lessonsTbody.appendChild(tr);
+      });
+    });
+
+    const ordersTbody = document.getElementById("ordersTbody");
+    onValue(ref(db, "orders"), (snap) => {
+      const data = snap.val();
+      ordersTbody.innerHTML = "";
+      if (!data) {
+        ordersTbody.innerHTML = `<tr><td colspan="7">لا توجد طلبات حتى الآن.</td></tr>`;
+        return;
+      }
+
+      Object.entries(data).reverse().forEach(([id, order]) => {
+        const receiptCell = order.receiptDataUrl
+          ? `<a href="${order.receiptDataUrl}" target="_blank" style="color:#A78BFA; font-weight:700;">عرض الإيصال</a>`
+          : "لا يوجد";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${order.studentName || "-"}</td>
+          <td>${order.studentPhone || "-"}</td>
+          <td>${order.parentPhone || "-"}</td>
+          <td>${order.packageTitle || "-"} (${Number(order.price) || 0} جنيه)</td>
+          <td>${receiptCell}</td>
+          <td>${order.status || "بانتظار الموافقة"}</td>
+          <td>
+            <div class="actions">
+              <button type="button" class="btn-save" data-approve="${id}">موافقة وتفعيل</button>
+              <button type="button" class="btn-del" data-rm="${id}">حذف</button>
+            </div>
+          </td>
+        `;
+
+        tr.querySelector(`[data-approve="${id}"]`).onclick = async () => {
+          await update(ref(db, `orders/${id}`), { status: "تمت الموافقة والتفعيل" });
+        };
+        tr.querySelector(`[data-rm="${id}"]`).onclick = async () => {
+          if (confirm("حذف هذا الطلب؟")) {
+            await remove(ref(db, `orders/${id}`));
+          }
+        };
+        ordersTbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

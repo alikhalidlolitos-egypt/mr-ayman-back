@@ -43,8 +43,8 @@
 
       <button type="button" class="win10-tile" data-target="box-orders">
         <span class="win10-tile-icon">📩</span>
-        <span class="win10-tile-title">طلبات الاشتراك</span>
-        <span class="win10-tile-sub">مراجعة الطلبات وتفعيل الحساب بالدقائق أو الأيام</span>
+        <span class="win10-tile-title">طلبات الاشتراك والطلبات المقبولة</span>
+        <span class="win10-tile-sub">مراجعة الطلبات وتفعيلها ونقلها للطلبات المقبولة</span>
       </button>
 
       <button type="button" class="win10-tile" data-target="box-students">
@@ -235,7 +235,7 @@
 
       <div class="win10-mcq-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong>أسئلة الاختيار من متعدد (FlexiQuiz MCQ)</strong>
+          <strong>أسئلة الاختيار من متعدد (MCQ)</strong>
           <button type="button" class="win10-btn primary" id="addMcqQuestionBtn">+ إضافة سؤال</button>
         </div>
         <div id="mcqBuilderContainer"></div>
@@ -266,9 +266,9 @@
       </div>
     </section>
 
-    <!-- 5. طلبات الاشتراك + تفعيل الحساب بالدقائق أو الأيام -->
+    <!-- 5. طلبات الاشتراك + الطلبات المقبولة -->
     <section id="box-orders" class="win10-panel">
-      <h2>طلبات الاشتراك وتفعيل الحساب</h2>
+      <h2>طلبات الاشتراك والطلبات المقبولة</h2>
       <div class="win10-grid" style="margin-bottom:12px;">
         <label>مدة تفعيل الحساب عند الموافقة
           <input type="number" id="approveDurationValue" min="1" value="30" />
@@ -281,6 +281,7 @@
         </label>
       </div>
 
+      <h3 style="margin:12px 0 8px;">الطلبات الجديدة (بانتظار الموافقة)</h3>
       <div class="win10-table-wrap">
         <table>
           <thead>
@@ -295,7 +296,26 @@
             </tr>
           </thead>
           <tbody id="ordersTbody">
-            <tr><td colspan="7">لا توجد طلبات حتى الآن.</td></tr>
+            <tr><td colspan="7">لا توجد طلبات معلقة حاليًا.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:22px 0 8px;">الطلبات المقبولة</h3>
+      <div class="win10-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>تليفون الطالب</th>
+              <th>تليفون ولي الأمر</th>
+              <th>الاختيار</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="approvedOrdersTbody">
+            <tr><td colspan="6">لا توجد طلبات مقبولة حتى الآن.</td></tr>
           </tbody>
         </table>
       </div>
@@ -875,14 +895,14 @@
         ? (parentPhoneClean.startsWith("20") ? parentPhoneClean : "20" + parentPhoneClean)
         : (String(currentSettings.whatsappPhone || "201143200302").replace(/\D/g, ""));
 
-      attemptsHeading.textContent = `سجل درجات ونتائج الطالب: ${st.name || "طالب"} (${attempts.length} امتحان)`;
+      attemptsHeading.textContent = `سجل درجات ونتائج الطالب: ${st.name || "طالب"} (${attempts.length} محاولة)`;
       if (!attempts.length) {
-        attemptsList.innerHTML = `<p style="font-weight:700;">لم يقم هذا الطالب بتسليم أي امتحان بعد.</p>`;
+        attemptsList.innerHTML = `<p style="font-weight:700;">لم يقم هذا الطالب بتسليم أي تطبيق بعد.</p>`;
       } else {
         attemptsList.innerHTML = attempts.map((att, idx) => {
           const msg = encodeURIComponent(
             `السلام عليكم ولي أمر الطالب ${st.name || ""}\n` +
-            `الامتحان: ${att.examTitle || "امتحان"}\n` +
+            `التطبيق: ${att.examTitle || "تطبيق"}\n` +
             `الدرجة: ${att.score} من ${att.total} (${att.passed ? "ناجح" : "يحتاج مراجعة"})\n` +
             `المدة: ${att.durationLabel || "-"}\n` +
             `نقاط الضعف والتوضيح: ${att.aiAnalysis || "-"}`
@@ -890,7 +910,7 @@
           return `
             <div style="border:1px solid #CBD5E1;background:#FFFFFF;padding:12px;margin-bottom:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <strong>${idx + 1}. ${att.examTitle || "امتحان"} — ${att.score}/${att.total} (${att.passed ? "ناجح" : "يحتاج مراجعة"})</strong>
+                <strong>${idx + 1}. ${att.examTitle || "تطبيق"} — ${att.score}/${att.total} (${att.passed ? "ناجح" : "يحتاج مراجعة"})</strong>
                 <span style="font-size:0.85rem;color:#4B5563;">الوقت: ${att.durationLabel || "-"} • ${att.date || ""}</span>
               </div>
               <p style="margin:8px 0;white-space:pre-line;font-size:0.9rem;">${att.aiAnalysis || ""}</p>
@@ -991,71 +1011,111 @@
     });
 
     const ordersTbody = document.getElementById("ordersTbody");
+    const approvedOrdersTbody = document.getElementById("approvedOrdersTbody");
+
     onValue(ref(db, "orders"), (snap) => {
       const data = snap.val();
       ordersTbody.innerHTML = "";
+      approvedOrdersTbody.innerHTML = "";
+
       if (!data) {
-        ordersTbody.innerHTML = `<tr><td colspan="7">لا توجد طلبات حتى الآن.</td></tr>`;
+        ordersTbody.innerHTML = `<tr><td colspan="7">لا توجد طلبات معلقة حاليًا.</td></tr>`;
+        approvedOrdersTbody.innerHTML = `<tr><td colspan="6">لا توجد طلبات مقبولة حتى الآن.</td></tr>`;
         return;
       }
 
-      Object.entries(data).reverse().forEach(([id, order]) => {
-        const receiptCell = order.receiptDataUrl
-          ? `<a href="${order.receiptDataUrl}" target="_blank" style="color:#0F6CBD;font-weight:800;">عرض الإيصال</a>`
-          : "لا يوجد";
+      const allEntries = Object.entries(data).reverse();
+      const pendingEntries = allEntries.filter(([, o]) => !o.approved);
+      const acceptedEntries = allEntries.filter(([, o]) => Boolean(o.approved));
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${order.studentName || "-"}</td>
-          <td>${order.studentPhone || "-"}</td>
-          <td>${order.parentPhone || "-"}</td>
-          <td>${order.packageTitle || "-"}</td>
-          <td>${receiptCell}</td>
-          <td>${order.status || "بانتظار الموافقة"}</td>
-          <td>
-            <div class="win10-actions">
-              <button type="button" class="win10-btn primary" data-approve="${id}">تفعيل الحساب</button>
-              <button type="button" class="win10-btn danger" data-rm="${id}">حذف</button>
-            </div>
-          </td>
-        `;
+      if (!pendingEntries.length) {
+        ordersTbody.innerHTML = `<tr><td colspan="7">لا توجد طلبات معلقة حاليًا.</td></tr>`;
+      } else {
+        pendingEntries.forEach(([id, order]) => {
+          const receiptCell = order.receiptDataUrl
+            ? `<a href="${order.receiptDataUrl}" target="_blank" style="color:#0F6CBD;font-weight:800;">عرض الإيصال</a>`
+            : "لا يوجد";
 
-        tr.querySelector(`[data-approve="${id}"]`).onclick = async () => {
-          const durVal = Math.max(1, Number(document.getElementById("approveDurationValue").value) || 30);
-          const durUnit = document.getElementById("approveDurationUnit").value || "days";
-          const ms = durUnit === "minutes" ? durVal * 60000 : durVal * 86400000;
-          const expiresAt = Date.now() + ms;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${order.studentName || "-"}</td>
+            <td>${order.studentPhone || "-"}</td>
+            <td>${order.parentPhone || "-"}</td>
+            <td>${order.packageTitle || "-"}</td>
+            <td>${receiptCell}</td>
+            <td>${order.status || "بانتظار الموافقة"}</td>
+            <td>
+              <div class="win10-actions">
+                <button type="button" class="win10-btn primary" data-approve="${id}">تفعيل الحساب</button>
+                <button type="button" class="win10-btn danger" data-rm="${id}">حذف</button>
+              </div>
+            </td>
+          `;
 
-          await update(ref(db, `orders/${id}`), {
-            status: `مفعل (${durVal} ${durUnit === "minutes" ? "دقيقة" : "يوم"})`
-          });
+          tr.querySelector(`[data-approve="${id}"]`).onclick = async () => {
+            if (order.approved) return;
+            const durVal = Math.max(1, Number(document.getElementById("approveDurationValue").value) || 30);
+            const durUnit = document.getElementById("approveDurationUnit").value || "days";
+            const ms = durUnit === "minutes" ? durVal * 60000 : durVal * 86400000;
+            const expiresAt = Date.now() + ms;
 
-          const targetKey = order.studentKey || ("phone_" + String(order.studentPhone || "").replace(/\D/g, ""));
-          if (targetKey) {
-            const st = studentsMap[targetKey] || {};
-            const addKeys = order.offerKind === "keys" ? Math.max(1, Number(order.keysCount || 1)) : 0;
-            const nextBundles = { ...(st.unlockedBundles || {}) };
-            if (order.offerKind !== "keys" && order.offerId) nextBundles[order.offerId] = true;
-
-            await update(ref(db, `students/${targetKey}`), {
-              name: order.studentName || st.name || "",
-              phone: order.studentPhone || st.phone || "",
-              parentPhone: order.parentPhone || st.parentPhone || "",
-              accountStatus: "approved",
-              expiresAt,
-              credits: Number(st.credits ?? 1) + addKeys,
-              unlockedBundles: nextBundles
+            await update(ref(db, `orders/${id}`), {
+              approved: true,
+              approvedAt: new Date().toISOString(),
+              status: `مقبول (${durVal} ${durUnit === "minutes" ? "دقيقة" : "يوم"})`
             });
-          }
-        };
 
-        tr.querySelector(`[data-rm="${id}"]`).onclick = async () => {
-          if (confirm("حذف هذا الطلب؟")) {
-            await remove(ref(db, `orders/${id}`));
-          }
-        };
-        ordersTbody.appendChild(tr);
-      });
+            const targetKey = order.studentKey || ("phone_" + String(order.studentPhone || "").replace(/\D/g, ""));
+            if (targetKey) {
+              const st = studentsMap[targetKey] || {};
+              const addKeys = order.offerKind === "keys" ? Math.max(1, Number(order.keysCount || 1)) : 0;
+              const nextBundles = { ...(st.unlockedBundles || {}) };
+              if (order.offerKind !== "keys" && order.offerId) nextBundles[order.offerId] = true;
+
+              await update(ref(db, `students/${targetKey}`), {
+                name: order.studentName || st.name || "",
+                phone: order.studentPhone || st.phone || "",
+                parentPhone: order.parentPhone || st.parentPhone || "",
+                accountStatus: "approved",
+                expiresAt,
+                credits: Number(st.credits ?? 1) + addKeys,
+                unlockedBundles: nextBundles
+              });
+            }
+          };
+
+          tr.querySelector(`[data-rm="${id}"]`).onclick = async () => {
+            if (confirm("حذف هذا الطلب؟")) {
+              await remove(ref(db, `orders/${id}`));
+            }
+          };
+          ordersTbody.appendChild(tr);
+        });
+      }
+
+      if (!acceptedEntries.length) {
+        approvedOrdersTbody.innerHTML = `<tr><td colspan="6">لا توجد طلبات مقبولة حتى الآن.</td></tr>`;
+      } else {
+        acceptedEntries.forEach(([id, order]) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${order.studentName || "-"}</td>
+            <td>${order.studentPhone || "-"}</td>
+            <td>${order.parentPhone || "-"}</td>
+            <td>${order.packageTitle || "-"}</td>
+            <td><span class="win10-on">${order.status || "مقبول"}</span></td>
+            <td>
+              <button type="button" class="win10-btn danger" data-delacc="${id}">حذف</button>
+            </td>
+          `;
+          tr.querySelector(`[data-delacc="${id}"]`).onclick = async () => {
+            if (confirm("حذف هذا الطلب من الطلبات المقبولة؟")) {
+              await remove(ref(db, `orders/${id}`));
+            }
+          };
+          approvedOrdersTbody.appendChild(tr);
+        });
+      }
     });
   </script>
 </body>

@@ -3,30 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الإدارة - منصة أيمن أبو سديرة</title>
+  <title>لوحة إعدادات المنصة - Windows 10 Style</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
+<body class="win10-admin-body">
+  <div class="win10-shell">
+    <header class="win10-header">
       <div>
-        <h1 style="margin:0;">لوحة إدارة منصة أيمن أبو سديرة</h1>
-        <small style="color:#A78BFA;">قاعدة البيانات: mr-ayman-b6d05 (سنغافورة)</small>
+        <h1>الإعدادات واللوحة الإدارية</h1>
+        <p>منصة مستر أيمن أبو سديرة • اختر أي مربع للتحكم المباشر</p>
       </div>
-      <a href="index.html" class="link-btn btn-back">واجهة الطالب</a>
-    </div>
+      <a href="index.html" class="win10-back-link">العودة للواجهة الرئيسية</a>
+    </header>
 
-    <!-- إعدادات المنصة والتحويل وألوان الويب سايت -->
-    <section class="card">
-      <h2>إعدادات المنصة وبيانات التحويل</h2>
-      <div class="grid">
-        <label>اسم المنصة
-          <input type="text" id="platformName" value="منصة أيمن أبو سديرة" />
+    <section class="win10-tiles-grid" aria-label="أقسام الإعدادات">
+      <button type="button" class="win10-tile" data-target="box-general">
+        <span class="win10-tile-icon">⚙</span>
+        <span class="win10-tile-title">النظام والعناوين</span>
+        <span class="win10-tile-sub">السطر الأول والثاني والثالث وصورة الأستاذ</span>
+      </button>
+
+      <button type="button" class="win10-tile" data-target="box-theme">
+        <span class="win10-tile-icon">🎨</span>
+        <span class="win10-tile-title">التخصيص والألوان</span>
+        <span class="win10-tile-sub">ألوان الموقع والحروف العربي في الأعلى</span>
+      </button>
+
+      <button type="button" class="win10-tile" data-target="box-packages">
+        <span class="win10-tile-icon">🔑</span>
+        <span class="win10-tile-title">الباقات والمفاتيح</span>
+        <span class="win10-tile-sub">إضافة باقات ومفاتيح وتحديد الأسعار والمدة</span>
+      </button>
+
+      <button type="button" class="win10-tile" data-target="box-lessons">
+        <span class="win10-tile-icon">📚</span>
+        <span class="win10-tile-title">الدروس وأسئلة MCQ</span>
+        <span class="win10-tile-sub">مدة فتح الدرس ورفع الغلاف وإضافة أسئلة</span>
+      </button>
+
+      <button type="button" class="win10-tile" data-target="box-orders">
+        <span class="win10-tile-icon">📩</span>
+        <span class="win10-tile-title">طلبات الاشتراك</span>
+        <span class="win10-tile-sub">مراجعة الطلبات وتفعيل الحساب بالدقائق أو الأيام</span>
+      </button>
+
+      <button type="button" class="win10-tile" data-target="box-students">
+        <span class="win10-tile-icon">👨‍🎓</span>
+        <span class="win10-tile-title">الطلاب والإحصائيات</span>
+        <span class="win10-tile-sub">المفاتيح، حالة الحساب، الدرجات، وتقرير ولي الأمر</span>
+      </button>
+    </section>
+
+    <!-- 1. النظام والعناوين -->
+    <section id="box-general" class="win10-panel">
+      <h2>النظام والعناوين والتواصل</h2>
+      <div class="win10-grid">
+        <label>السطر الأول في العنوان
+          <input type="text" id="heroLine1" value="منصة" />
+        </label>
+        <label>السطر الثاني في العنوان
+          <input type="text" id="heroLine2" value="مستر" />
+        </label>
+        <label>السطر الثالث في العنوان
+          <input type="text" id="heroLine3" value="أيمن أبو سديرة" />
         </label>
         <label>الوصف المختصر
           <input type="text" id="subtitle" value="بوابة الطالب التعليمية" />
         </label>
-        <label>رقم استلام الطلبات (واتساب دولي)
+        <label>رقم واتساب المساعدة والطلبات
           <input type="text" id="whatsappPhone" value="201143200302" />
         </label>
         <label>رقم التحويل (إنستا باي)
@@ -35,10 +79,23 @@
         <label>اسم المستفيد
           <input type="text" id="instapayName" value="أستاذ أيمن أبو سديرة" />
         </label>
+        <label>تغيير صورة الأستاذ من اللابتوب
+          <input type="file" id="teacherImageFile" accept="image/*" />
+        </label>
+        <label>أو رابط صورة الأستاذ
+          <input type="url" id="teacherImageUrl" placeholder="https://..." />
+        </label>
       </div>
+      <div class="win10-actions">
+        <button type="button" class="win10-btn primary" id="saveGeneralBtn">حفظ إعدادات النظام</button>
+      </div>
+      <p id="generalStatus" class="win10-status"></p>
+    </section>
 
-      <h2 style="margin-top:16px;">تحكم كامل في ألوان الموقع</h2>
-      <div class="grid">
+    <!-- 2. الألوان والحروف العربي المتنططة -->
+    <section id="box-theme" class="win10-panel">
+      <h2>التخصيص والألوان والحروف العربي</h2>
+      <div class="win10-grid">
         <label>اللون الأساسي (بدل البنفسجي)
           <input type="color" id="primaryColor" value="#7C3AED" />
         </label>
@@ -62,71 +119,73 @@
         </label>
       </div>
 
-      <h2 style="margin-top:16px;">الحروف العربي المتنططة في الخلفية</h2>
-      <div class="grid">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-          <input type="checkbox" id="bounceEnabled" style="width:auto; margin:0;" />
-          تفعيل الحروف العربي المتنططة في الخلفية
+      <h3 style="margin:14px 0 8px;">الحروف العربي المتنططة (في القسم العلوي وورا الكلام)</h3>
+      <div class="win10-grid">
+        <label class="win10-check">
+          <input type="checkbox" id="bounceEnabled" />
+          تفعيل الحروف العربي المتنططة
         </label>
         <label>لون الحروف العربي
           <input type="color" id="bounceColor" value="#FFFFFF" />
         </label>
-        <label>عدد الحروف (مثال: 24)
-          <input type="number" id="bounceCount" min="5" max="80" value="24" />
+        <label>عدد الحروف
+          <input type="number" id="bounceCount" min="5" max="60" value="18" />
         </label>
-        <label>الحروف العربي اللي تتنطط
+        <label>الحروف العربي
           <input type="text" id="bounceLetters" value="أبجدهوزحطيكلمنسعفصقرشتثخذضظغ" />
         </label>
       </div>
 
-      <div class="actions">
-        <button type="button" class="btn-save" id="saveSettingsBtn">حفظ الإعدادات والألوان</button>
-        <button type="button" class="btn-cancel" id="resetColorsBtn">استعادة الألوان الافتراضية</button>
+      <div class="win10-actions">
+        <button type="button" class="win10-btn primary" id="saveThemeBtn">حفظ الألوان والحروف</button>
+        <button type="button" class="win10-btn" id="resetColorsBtn">استعادة الافتراضي</button>
       </div>
-      <p id="settingsStatus" style="margin-top:8px; color:#A78BFA; font-weight:700;"></p>
+      <p id="themeStatus" class="win10-status"></p>
     </section>
 
-    <!-- 1) إضافة أو تعديل باقة -->
-    <section class="card">
-      <h2 id="pkgFormTitle">إضافة باقة جديدة</h2>
+    <!-- 3. الباقات والمفاتيح -->
+    <section id="box-packages" class="win10-panel">
+      <h2 id="pkgFormTitle">إضافة باقة أو مفاتيح</h2>
       <input type="hidden" id="editPkgId" />
-      <div class="grid">
-        <label>عنوان الباقة
-          <input type="text" id="pkgTitle" placeholder="مثال: باقة المراجعة النهائية" />
+      <div class="win10-grid">
+        <label>النوع
+          <select id="pkgKind">
+            <option value="bundle">باقة (دروس مجمعة)</option>
+            <option value="keys">مفاتيح</option>
+          </select>
+        </label>
+        <label>العنوان
+          <input type="text" id="pkgTitle" placeholder="مثال: 10 مفاتيح أو باقة الشهر" />
         </label>
         <label>المرحلة / السنة
           <input type="text" id="pkgGrade" placeholder="مثال: تالتة ثانوي" />
         </label>
-        <label>مدة الباقة
-          <input type="text" id="pkgDuration" placeholder="مثال: شهر أو 4 حصص" />
+        <label>السعر (بالجنيه) — 0 للمجاني
+          <input type="number" id="pkgPrice" min="0" value="100" />
         </label>
-        <label>سعر الباقة (بالجنيه) — 0 للمجاني بدون اشتراك
-          <input type="number" id="pkgPrice" min="0" value="50" />
+        <label>عدد المفاتيح (في حالة المفاتيح)
+          <input type="number" id="pkgKeysCount" min="1" value="5" />
         </label>
-        <label>عدد المشتركين (يمنع الحذف إذا أكبر من 0)
-          <input type="number" id="pkgEnrolled" min="0" value="0" />
+        <label>وصف المدة / المحتوى
+          <input type="text" id="pkgDurationText" placeholder="مثال: 7 أيام لكل مفتاح أو شهر كامل" />
         </label>
       </div>
-      <div class="actions">
-        <button type="button" class="btn-save" id="savePkgBtn">حفظ الباقة</button>
-        <button type="button" class="btn-cancel" id="cancelPkgEditBtn" style="display:none;">إلغاء التعديل</button>
+      <div class="win10-actions">
+        <button type="button" class="win10-btn primary" id="savePkgBtn">حفظ</button>
+        <button type="button" class="win10-btn" id="cancelPkgEditBtn" style="display:none;">إلغاء التعديل</button>
       </div>
-      <p id="pkgStatus" style="margin-top:8px; color:#4ADE80; font-weight:700;"></p>
-    </section>
+      <p id="pkgStatus" class="win10-status"></p>
 
-    <!-- جدول الباقات -->
-    <section class="card">
-      <h2>الباقات المسجلة</h2>
-      <div class="table-wrap">
+      <div class="win10-table-wrap">
         <table>
           <thead>
             <tr>
-              <th>الباقة</th>
+              <th>النوع</th>
+              <th>العنوان</th>
               <th>المرحلة</th>
-              <th>المدة</th>
               <th>السعر</th>
+              <th>المفاتيح</th>
               <th>الحالة</th>
-              <th>المشتركين</th>
               <th>إجراءات</th>
             </tr>
           </thead>
@@ -137,14 +196,14 @@
       </div>
     </section>
 
-    <!-- 2) إضافة أو تعديل درس -->
-    <section class="card">
-      <h2 id="lessonFormTitle">إضافة درس جديد (فيديو + غلاف من اللابتوب + أسئلة)</h2>
+    <!-- 4. الدروس ومدة إتاحتها وأسئلة MCQ -->
+    <section id="box-lessons" class="win10-panel">
+      <h2 id="lessonFormTitle">إضافة درس جديد (فيديو + غلاف + مدة إتاحة + أسئلة MCQ)</h2>
       <input type="hidden" id="editLessonId" />
       <input type="hidden" id="lessonCoverDataUrl" />
-      <div class="grid">
+      <div class="win10-grid">
         <label>عنوان الدرس
-          <input type="text" id="lessonTitle" placeholder="مثال: الدرس الأول - شرح القاعدة" />
+          <input type="text" id="lessonTitle" placeholder="مثال: الدرس الأول" />
         </label>
         <label>المرحلة / السنة
           <input type="text" id="lessonGrade" placeholder="مثال: تالتة ثانوي" />
@@ -155,65 +214,81 @@
           </select>
         </label>
         <label>مدة الدرس
-          <input type="text" id="lessonDuration" placeholder="مثال: 35 دقيقة" />
+          <input type="text" id="lessonDuration" placeholder="مثال: 40 دقيقة" />
         </label>
-        <label>رابط الفيديو (YouTube أو رابط مباشر)
+        <label>مدة بقاء الدرس مفتوحًا للطالب بعد فتحه (بالأيام)
+          <input type="number" id="lessonAccessDays" min="1" max="365" value="7" />
+        </label>
+        <label>رابط الفيديو
           <input type="url" id="lessonVideoUrl" placeholder="https://..." />
         </label>
         <label>اختيار صورة الغلاف من اللابتوب
           <input type="file" id="lessonCoverFile" accept="image/*" />
         </label>
-        <label>أو رابط صورة الغلاف (اختياري)
+        <label>أو رابط صورة الغلاف
           <input type="url" id="lessonCoverUrl" placeholder="https://..." />
         </label>
       </div>
-      <div id="lessonCoverPreviewWrap" style="margin-bottom:10px; display:none;">
-        <img id="lessonCoverPreviewImg" alt="معاينة غلاف الدرس" style="max-height:140px; border:2px solid #7C3AED;" />
+      <div id="lessonCoverPreviewWrap" style="margin-bottom:10px;display:none;">
+        <img id="lessonCoverPreviewImg" alt="معاينة الغلاف" style="max-height:140px;border:1px solid #94A3B8;" />
       </div>
-      <label>أسئلة الدرس (اكتب كل سؤال في سطر)
-        <textarea id="lessonQuestions" rows="3" placeholder="س1: ...&#10;س2: ..."></textarea>
-      </label>
-      <div class="actions">
-        <button type="button" class="btn-save" id="saveLessonBtn">حفظ الدرس</button>
-        <button type="button" class="btn-cancel" id="cancelLessonEditBtn" style="display:none;">إلغاء التعديل</button>
-      </div>
-      <p id="lessonStatus" style="margin-top:8px; color:#4ADE80; font-weight:700;"></p>
-    </section>
 
-    <!-- جدول الدروس -->
-    <section class="card">
-      <h2>الدروس المسجلة</h2>
-      <div class="table-wrap">
+      <div class="win10-mcq-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong>أسئلة الاختيار من متعدد (FlexiQuiz MCQ)</strong>
+          <button type="button" class="win10-btn primary" id="addMcqQuestionBtn">+ إضافة سؤال</button>
+        </div>
+        <div id="mcqBuilderContainer"></div>
+      </div>
+
+      <div class="win10-actions">
+        <button type="button" class="win10-btn primary" id="saveLessonBtn">حفظ الدرس</button>
+        <button type="button" class="win10-btn" id="cancelLessonEditBtn" style="display:none;">إلغاء التعديل</button>
+      </div>
+      <p id="lessonStatus" class="win10-status"></p>
+
+      <div class="win10-table-wrap">
         <table>
           <thead>
             <tr>
               <th>الدرس</th>
               <th>المرحلة</th>
               <th>الباقة</th>
-              <th>المدة</th>
-              <th>الفيديو / الغلاف</th>
-              <th>الأسئلة</th>
+              <th>إتاحة الدرس</th>
+              <th>أسئلة MCQ</th>
               <th>إجراءات</th>
             </tr>
           </thead>
           <tbody id="lessonsTbody">
-            <tr><td colspan="7">جاري التحميل...</td></tr>
+            <tr><td colspan="6">جاري التحميل...</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- طلبات الاشتراك الواردة -->
-    <section class="card">
-      <h2>طلبات الاشتراك الواردة</h2>
-      <div class="table-wrap">
+    <!-- 5. طلبات الاشتراك + تفعيل الحساب بالدقائق أو الأيام -->
+    <section id="box-orders" class="win10-panel">
+      <h2>طلبات الاشتراك وتفعيل الحساب</h2>
+      <div class="win10-grid" style="margin-bottom:12px;">
+        <label>مدة تفعيل الحساب عند الموافقة
+          <input type="number" id="approveDurationValue" min="1" value="30" />
+        </label>
+        <label>وحدة المدة
+          <select id="approveDurationUnit">
+            <option value="minutes">دقائق</option>
+            <option value="days" selected>أيام</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="win10-table-wrap">
         <table>
           <thead>
             <tr>
               <th>الطالب</th>
               <th>تليفون الطالب</th>
               <th>تليفون ولي الأمر</th>
-              <th>الباقة والمبلغ</th>
+              <th>الاختيار</th>
               <th>الإيصال</th>
               <th>الحالة</th>
               <th>إجراءات</th>
@@ -226,43 +301,50 @@
       </div>
     </section>
 
-    <!-- طلاب المشتركين (منفصل عن طلبات الاشتراك) -->
-    <section class="card">
-      <h2>طلاب المشتركين</h2>
-      <div class="table-wrap">
+    <!-- 6. الطلاب والإحصائيات -->
+    <section id="box-students" class="win10-panel">
+      <h2>الطلاب والإحصائيات</h2>
+      <div class="win10-stats-row">
+        <div class="win10-stat-card">
+          <span>عدد الطلاب</span>
+          <strong id="adminStatStudents">0</strong>
+        </div>
+        <div class="win10-stat-card">
+          <span>ذاكر اليوم</span>
+          <strong id="adminStatToday">0</strong>
+        </div>
+        <div class="win10-stat-card">
+          <span>طلاب مستمرين</span>
+          <strong id="adminStatConsistent">0</strong>
+        </div>
+      </div>
+
+      <div class="win10-table-wrap">
         <table>
           <thead>
             <tr>
               <th>الطالب</th>
-              <th>التليفون</th>
-              <th>الباقة</th>
+              <th>تليفون الطالب</th>
+              <th>تليفون ولي الأمر</th>
+              <th>المفاتيح</th>
+              <th>حالة الحساب</th>
               <th>آخر مذاكرة</th>
-              <th>أيام الاستمرارية</th>
+              <th>الاستمرارية</th>
+              <th>إجراءات</th>
             </tr>
           </thead>
           <tbody id="enrolledStudentsTbody">
-            <tr><td colspan="5">لا يوجد طلاب مشتركين مسجلين بعد.</td></tr>
+            <tr><td colspan="8">لا يوجد طلاب مسجلين بعد.</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
 
-    <!-- مربعات الإحصائيات المنفصلة تحت خالص -->
-    <section class="card">
-      <h2>إحصائيات الطلاب</h2>
-      <div class="grid">
-        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
-          <div style="color:#C4B5FD; font-weight:700;">عدد الطلاب</div>
-          <div id="adminStatStudents" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
+      <div id="studentAttemptsPanel" style="display:none;margin-top:18px;border:1px solid #94A3B8;background:#F8FAFC;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 id="attemptsStudentHeading" style="margin:0;font-size:1.05rem;">سجل درجات الطالب</h3>
+          <button type="button" class="win10-btn" id="closeAttemptsPanelBtn">إغلاق</button>
         </div>
-        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
-          <div style="color:#C4B5FD; font-weight:700;">ذاكر اليوم</div>
-          <div id="adminStatToday" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
-        </div>
-        <div style="border:2px solid #7C3AED; padding:14px; text-align:center;">
-          <div style="color:#C4B5FD; font-weight:700;">طلاب مستمرين</div>
-          <div id="adminStatConsistent" style="font-size:1.7rem; font-weight:900; color:#A78BFA;">0</div>
-        </div>
+        <div id="attemptsStudentList"></div>
       </div>
     </section>
   </div>
@@ -284,11 +366,23 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const platformNameInput = document.getElementById("platformName");
+    document.querySelectorAll(".win10-tile[data-target]").forEach((tile) => {
+      tile.onclick = () => {
+        const el = document.getElementById(tile.dataset.target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+
+    const heroLine1El = document.getElementById("heroLine1");
+    const heroLine2El = document.getElementById("heroLine2");
+    const heroLine3El = document.getElementById("heroLine3");
     const subtitleInput = document.getElementById("subtitle");
     const whatsappPhoneInput = document.getElementById("whatsappPhone");
     const instapayNumberInput = document.getElementById("instapayNumber");
     const instapayNameInput = document.getElementById("instapayName");
+    const teacherImageFileEl = document.getElementById("teacherImageFile");
+    const teacherImageUrlEl = document.getElementById("teacherImageUrl");
+    const generalStatus = document.getElementById("generalStatus");
 
     const primaryColorEl = document.getElementById("primaryColor");
     const secondaryColorEl = document.getElementById("secondaryColor");
@@ -302,16 +396,35 @@
     const bounceColorEl = document.getElementById("bounceColor");
     const bounceCountEl = document.getElementById("bounceCount");
     const bounceLettersEl = document.getElementById("bounceLetters");
-    const settingsStatus = document.getElementById("settingsStatus");
+    const themeStatus = document.getElementById("themeStatus");
+
+    let uploadedTeacherAvatar = "";
+    let currentSettings = {};
+
+    teacherImageFileEl.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedTeacherAvatar = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    };
 
     onValue(ref(db, "settings"), (snap) => {
       const s = snap.val();
       if (!s) return;
-      platformNameInput.value = s.platformName || "منصة أيمن أبو سديرة";
+      currentSettings = s;
+      heroLine1El.value = s.heroLine1 || "منصة";
+      heroLine2El.value = s.heroLine2 || "مستر";
+      heroLine3El.value = s.heroLine3 || "أيمن أبو سديرة";
       subtitleInput.value = s.subtitle || "بوابة الطالب التعليمية";
       whatsappPhoneInput.value = s.whatsappPhone || "201143200302";
       instapayNumberInput.value = s.instapayNumber || "";
       instapayNameInput.value = s.instapayName || "أستاذ أيمن أبو سديرة";
+      if (s.teacherImageUrl && !s.teacherImageUrl.startsWith("data:")) {
+        teacherImageUrlEl.value = s.teacherImageUrl;
+      }
 
       if (s.theme) {
         primaryColorEl.value = s.theme.primaryColor || "#7C3AED";
@@ -326,10 +439,34 @@
       if (s.bouncingLetters) {
         bounceEnabledEl.checked = Boolean(s.bouncingLetters.enabled);
         bounceColorEl.value = s.bouncingLetters.color || "#FFFFFF";
-        bounceCountEl.value = s.bouncingLetters.count || 24;
+        bounceCountEl.value = s.bouncingLetters.count || 18;
         bounceLettersEl.value = s.bouncingLetters.letters || "أبجدهوزحطيكلمنسعفصقرشتثخذضظغ";
       }
     });
+
+    document.getElementById("saveGeneralBtn").onclick = async () => {
+      try {
+        const l1 = heroLine1El.value.trim() || "منصة";
+        const l2 = heroLine2El.value.trim() || "مستر";
+        const l3 = heroLine3El.value.trim() || "أيمن أبو سديرة";
+        const finalAvatar = uploadedTeacherAvatar || teacherImageUrlEl.value.trim() || currentSettings.teacherImageUrl || "137254.png";
+
+        await update(ref(db, "settings"), {
+          platformName: `${l1} ${l2} ${l3}`.trim(),
+          heroLine1: l1,
+          heroLine2: l2,
+          heroLine3: l3,
+          subtitle: subtitleInput.value.trim() || "بوابة الطالب التعليمية",
+          whatsappPhone: whatsappPhoneInput.value.replace(/\D/g, "") || "201143200302",
+          instapayNumber: instapayNumberInput.value.trim(),
+          instapayName: instapayNameInput.value.trim() || "أستاذ أيمن أبو سديرة",
+          teacherImageUrl: finalAvatar
+        });
+        generalStatus.textContent = "تم حفظ إعدادات النظام بنجاح.";
+      } catch (e) {
+        generalStatus.textContent = "خطأ في الحفظ: " + e.message;
+      }
+    };
 
     document.getElementById("resetColorsBtn").onclick = () => {
       primaryColorEl.value = "#7C3AED";
@@ -341,14 +478,9 @@
       hoverColorEl.value = "#A78BFA";
     };
 
-    document.getElementById("saveSettingsBtn").onclick = async () => {
+    document.getElementById("saveThemeBtn").onclick = async () => {
       try {
-        await set(ref(db, "settings"), {
-          platformName: platformNameInput.value.trim() || "منصة أيمن أبو سديرة",
-          subtitle: subtitleInput.value.trim() || "بوابة الطالب التعليمية",
-          whatsappPhone: whatsappPhoneInput.value.replace(/\D/g, "") || "201143200302",
-          instapayNumber: instapayNumberInput.value.trim(),
-          instapayName: instapayNameInput.value.trim() || "أستاذ أيمن أبو سديرة",
+        await update(ref(db, "settings"), {
           theme: {
             primaryColor: primaryColorEl.value,
             secondaryColor: secondaryColorEl.value,
@@ -361,22 +493,23 @@
           bouncingLetters: {
             enabled: bounceEnabledEl.checked,
             color: bounceColorEl.value,
-            count: Number(bounceCountEl.value) || 24,
+            count: Number(bounceCountEl.value) || 18,
             letters: bounceLettersEl.value.trim() || "أبجدهوزحطيكلمنسعفصقرشتثخذضظغ"
           }
         });
-        settingsStatus.textContent = "تم حفظ الإعدادات والألوان بنجاح.";
+        themeStatus.textContent = "تم حفظ الألوان وإعدادات الحروف العربي بنجاح.";
       } catch (e) {
-        settingsStatus.textContent = "خطأ في الحفظ: " + e.message;
+        themeStatus.textContent = "خطأ في الحفظ: " + e.message;
       }
     };
 
     const editPkgIdEl = document.getElementById("editPkgId");
+    const pkgKindEl = document.getElementById("pkgKind");
     const pkgTitleEl = document.getElementById("pkgTitle");
     const pkgGradeEl = document.getElementById("pkgGrade");
-    const pkgDurationEl = document.getElementById("pkgDuration");
     const pkgPriceEl = document.getElementById("pkgPrice");
-    const pkgEnrolledEl = document.getElementById("pkgEnrolled");
+    const pkgKeysCountEl = document.getElementById("pkgKeysCount");
+    const pkgDurationTextEl = document.getElementById("pkgDurationText");
     const pkgFormTitleEl = document.getElementById("pkgFormTitle");
     const cancelPkgEditBtn = document.getElementById("cancelPkgEditBtn");
     const pkgStatusEl = document.getElementById("pkgStatus");
@@ -388,12 +521,13 @@
 
     function resetPkgForm() {
       editPkgIdEl.value = "";
+      pkgKindEl.value = "bundle";
       pkgTitleEl.value = "";
       pkgGradeEl.value = "";
-      pkgDurationEl.value = "";
-      pkgPriceEl.value = "50";
-      pkgEnrolledEl.value = "0";
-      pkgFormTitleEl.textContent = "إضافة باقة جديدة";
+      pkgPriceEl.value = "100";
+      pkgKeysCountEl.value = "5";
+      pkgDurationTextEl.value = "";
+      pkgFormTitleEl.textContent = "إضافة باقة أو مفاتيح";
       cancelPkgEditBtn.style.display = "none";
     }
 
@@ -403,32 +537,35 @@
       const title = pkgTitleEl.value.trim();
       const grade = pkgGradeEl.value.trim();
       if (!title || !grade) {
-        pkgStatusEl.textContent = "من فضلك أدخل عنوان الباقة والمرحلة.";
+        pkgStatusEl.textContent = "من فضلك أدخل العنوان والمرحلة.";
         return;
       }
 
+      const kind = pkgKindEl.value || "bundle";
       const price = Number(pkgPriceEl.value) || 0;
+      const keysCount = kind === "keys" ? Math.max(1, Number(pkgKeysCountEl.value) || 1) : 0;
+
       const payload = {
+        kind,
         title,
         grade,
-        duration: pkgDurationEl.value.trim() || "حسب المحتوى",
         price,
-        isFree: price === 0,
-        enrolledCount: Number(pkgEnrolledEl.value) || 0
+        keysCount,
+        durationText: pkgDurationTextEl.value.trim() || (kind === "keys" ? `${keysCount} مفتاح` : "باقة دروس")
       };
 
       try {
         if (editPkgIdEl.value) {
           await update(ref(db, `packages/${editPkgIdEl.value}`), payload);
-          pkgStatusEl.textContent = "تم تعديل الباقة بنجاح.";
+          pkgStatusEl.textContent = "تم التعديل بنجاح.";
         } else {
           payload.active = true;
           await set(push(ref(db, "packages")), payload);
-          pkgStatusEl.textContent = "تم إضافة الباقة بنجاح.";
+          pkgStatusEl.textContent = "تمت الإضافة بنجاح.";
         }
         resetPkgForm();
       } catch (e) {
-        pkgStatusEl.textContent = "تعذّر حفظ الباقة: " + e.message;
+        pkgStatusEl.textContent = "تعذّر الحفظ: " + e.message;
       }
     };
 
@@ -441,58 +578,56 @@
       lessonPackageSelect.innerHTML =
         `<option value="">درس مستقل / عام</option>` +
         Object.entries(data)
+          .filter(([, p]) => (p.kind || "bundle") === "bundle")
           .map(([id, p]) => `<option value="${id}">${p.title || "باقة"} (${p.grade || ""})</option>`)
           .join("");
       lessonPackageSelect.value = currentPkgSel;
 
       const entries = Object.entries(data);
       if (!entries.length) {
-        packagesTbody.innerHTML = `<tr><td colspan="7">لا توجد باقات مسجلة حتى الآن.</td></tr>`;
+        packagesTbody.innerHTML = `<tr><td colspan="7">لا توجد باقات أو مفاتيح مسجلة حتى الآن.</td></tr>`;
         return;
       }
 
       entries.forEach(([id, pkg]) => {
         const isActive = pkg.active !== false;
+        const kindLabel = (pkg.kind || "bundle") === "keys" ? "مفاتيح" : "باقة";
         const tr = document.createElement("tr");
         tr.innerHTML = `
+          <td>${kindLabel}</td>
           <td>${pkg.title || "-"}</td>
           <td>${pkg.grade || "-"}</td>
-          <td>${pkg.duration || "-"}</td>
           <td>${Number(pkg.price) > 0 ? `${Number(pkg.price)} جنيه` : "مجاني"}</td>
-          <td><span class="${isActive ? "on" : "off"}">${isActive ? "شغال" : "موقوف"}</span></td>
-          <td>${Number(pkg.enrolledCount) || 0}</td>
+          <td>${(pkg.kind || "bundle") === "keys" ? `${Math.max(1, Number(pkg.keysCount || 1))} مفتاح` : "-"}</td>
+          <td><span class="${isActive ? "win10-on" : "win10-off"}">${isActive ? "نشط" : "موقوف"}</span></td>
           <td>
-            <div class="actions">
-              <button type="button" class="btn-edit" data-pedit="${id}">تعديل</button>
-              <button type="button" class="btn-toggle" data-ptoggle="${id}">${isActive ? "إيقاف" : "تشغيل"}</button>
-              <button type="button" class="btn-del" data-pdel="${id}">حذف</button>
+            <div class="win10-actions">
+              <button type="button" class="win10-btn" data-pedit="${id}">تعديل</button>
+              <button type="button" class="win10-btn" data-ptoggle="${id}">${isActive ? "إيقاف" : "تشغيل"}</button>
+              <button type="button" class="win10-btn danger" data-pdel="${id}">حذف</button>
             </div>
           </td>
         `;
 
         tr.querySelector(`[data-pedit="${id}"]`).onclick = () => {
           editPkgIdEl.value = id;
+          pkgKindEl.value = pkg.kind || "bundle";
           pkgTitleEl.value = pkg.title || "";
           pkgGradeEl.value = pkg.grade || "";
-          pkgDurationEl.value = pkg.duration || "";
           pkgPriceEl.value = pkg.price ?? 0;
-          pkgEnrolledEl.value = pkg.enrolledCount ?? 0;
-          pkgFormTitleEl.textContent = `تعديل الباقة: ${pkg.title || ""}`;
+          pkgKeysCountEl.value = pkg.keysCount ?? 5;
+          pkgDurationTextEl.value = pkg.durationText || "";
+          pkgFormTitleEl.textContent = `تعديل: ${pkg.title || ""}`;
           cancelPkgEditBtn.style.display = "inline-flex";
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          document.getElementById("box-packages").scrollIntoView({ behavior: "smooth" });
         };
 
         tr.querySelector(`[data-ptoggle="${id}"]`).onclick = async () => {
           await update(ref(db, `packages/${id}`), { active: !isActive });
         };
 
-        // حذف الباقة مع حذف الدروس والأسئلة التابعة لها
         tr.querySelector(`[data-pdel="${id}"]`).onclick = async () => {
-          if ((Number(pkg.enrolledCount) || 0) > 0) {
-            alert("لا يمكن حذف الباقة لوجود مشتركين عليها؛ يمكنك إيقافها بدلًا من حذفها.");
-            return;
-          }
-          if (confirm("هل تريد حذف هذه الباقة وكل الدروس والأسئلة التابعة لها نهائيًا؟")) {
+          if (confirm("هل تريد حذف هذا العنصر وكل الدروس المرتبطة به نهائيًا؟")) {
             const linkedLessonIds = Object.entries(lessonsMap)
               .filter(([, l]) => l.packageId === id)
               .map(([lid]) => lid);
@@ -507,17 +642,80 @@
       });
     });
 
+    const mcqBuilderContainer = document.getElementById("mcqBuilderContainer");
+    const addMcqQuestionBtn = document.getElementById("addMcqQuestionBtn");
+
+    function renderMcqBuilder(questions = []) {
+      mcqBuilderContainer.innerHTML = "";
+      const list = questions.length ? questions : [{ question: "", options: ["", "", "", ""], correctIndex: 0 }];
+      list.forEach((q, idx) => {
+        const box = document.createElement("div");
+        box.className = "mcq-item-card";
+        const opts = q.options || ["", "", "", ""];
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>سؤال ${idx + 1}</strong>
+            <button type="button" class="win10-btn danger" data-remove-q="${idx}" style="padding:4px 10px;font-size:12px;">حذف السؤال</button>
+          </div>
+          <label>نص السؤال
+            <input type="text" class="mcq-q-text" value="${(q.question || "").replace(/"/g, "&quot;")}" placeholder="اكتب السؤال هنا..." />
+          </label>
+          <div class="win10-grid">
+            ${[0, 1, 2, 3].map((oIdx) => `
+              <label>اختيار ${oIdx + 1}
+                <input type="text" class="mcq-q-opt" data-opt="${oIdx}" value="${(opts[oIdx] || "").replace(/"/g, "&quot;")}" placeholder="الاختيار ${oIdx + 1}" />
+              </label>
+            `).join("")}
+          </div>
+          <label>الإجابة الصحيحة
+            <select class="mcq-q-correct">
+              <option value="0" ${Number(q.correctIndex) === 0 ? "selected" : ""}>الاختيار 1</option>
+              <option value="1" ${Number(q.correctIndex) === 1 ? "selected" : ""}>الاختيار 2</option>
+              <option value="2" ${Number(q.correctIndex) === 2 ? "selected" : ""}>الاختيار 3</option>
+              <option value="3" ${Number(q.correctIndex) === 3 ? "selected" : ""}>الاختيار 4</option>
+            </select>
+          </label>
+        `;
+        box.querySelector(`[data-remove-q="${idx}"]`).onclick = () => {
+          const current = collectMcqQuestions();
+          current.splice(idx, 1);
+          renderMcqBuilder(current);
+        };
+        mcqBuilderContainer.appendChild(box);
+      });
+    }
+
+    function collectMcqQuestions() {
+      const cards = [...mcqBuilderContainer.querySelectorAll(".mcq-item-card")];
+      return cards
+        .map((card) => {
+          const question = card.querySelector(".mcq-q-text").value.trim();
+          const options = [...card.querySelectorAll(".mcq-q-opt")].map((inp) => inp.value.trim());
+          const correctIndex = Number(card.querySelector(".mcq-q-correct").value || 0);
+          return { question, options, correctIndex };
+        })
+        .filter((item) => item.question && item.options.some(Boolean));
+    }
+
+    addMcqQuestionBtn.onclick = () => {
+      const current = collectMcqQuestions();
+      current.push({ question: "", options: ["", "", "", ""], correctIndex: 0 });
+      renderMcqBuilder(current);
+    };
+
+    renderMcqBuilder([]);
+
     const editLessonIdEl = document.getElementById("editLessonId");
     const lessonCoverDataUrlEl = document.getElementById("lessonCoverDataUrl");
     const lessonTitleEl = document.getElementById("lessonTitle");
     const lessonGradeEl = document.getElementById("lessonGrade");
     const lessonDurationEl = document.getElementById("lessonDuration");
+    const lessonAccessDaysEl = document.getElementById("lessonAccessDays");
     const lessonVideoUrlEl = document.getElementById("lessonVideoUrl");
     const lessonCoverFileEl = document.getElementById("lessonCoverFile");
     const lessonCoverUrlEl = document.getElementById("lessonCoverUrl");
     const lessonCoverPreviewWrap = document.getElementById("lessonCoverPreviewWrap");
     const lessonCoverPreviewImg = document.getElementById("lessonCoverPreviewImg");
-    const lessonQuestionsEl = document.getElementById("lessonQuestions");
     const lessonFormTitleEl = document.getElementById("lessonFormTitle");
     const cancelLessonEditBtn = document.getElementById("cancelLessonEditBtn");
     const lessonStatusEl = document.getElementById("lessonStatus");
@@ -545,10 +743,11 @@
       lessonGradeEl.value = "";
       lessonPackageSelect.value = "";
       lessonDurationEl.value = "";
+      lessonAccessDaysEl.value = "7";
       lessonVideoUrlEl.value = "";
       lessonCoverUrlEl.value = "";
-      lessonQuestionsEl.value = "";
-      lessonFormTitleEl.textContent = "إضافة درس جديد (فيديو + غلاف من اللابتوب + أسئلة)";
+      renderMcqBuilder([]);
+      lessonFormTitleEl.textContent = "إضافة درس جديد (فيديو + غلاف + مدة إتاحة + أسئلة MCQ)";
       cancelLessonEditBtn.style.display = "none";
     }
 
@@ -564,15 +763,18 @@
 
       const pkgId = lessonPackageSelect.value;
       const finalCover = lessonCoverDataUrlEl.value.trim() || lessonCoverUrlEl.value.trim();
+      const mcqQuestions = collectMcqQuestions();
+
       const payload = {
         title,
         grade,
         packageId: pkgId,
         packageTitle: pkgId && packagesMap[pkgId] ? packagesMap[pkgId].title : "",
         duration: lessonDurationEl.value.trim() || "غير محدد",
+        accessDays: Math.max(1, Number(lessonAccessDaysEl.value) || 7),
         videoUrl: lessonVideoUrlEl.value.trim(),
         coverUrl: finalCover,
-        questions: lessonQuestionsEl.value.trim()
+        mcqQuestions
       };
 
       try {
@@ -597,28 +799,23 @@
       const entries = Object.entries(data);
 
       if (!entries.length) {
-        lessonsTbody.innerHTML = `<tr><td colspan="7">لا توجد دروس مسجلة حتى الآن.</td></tr>`;
+        lessonsTbody.innerHTML = `<tr><td colspan="6">لا توجد دروس مسجلة حتى الآن.</td></tr>`;
         return;
       }
 
       entries.forEach(([id, lesson]) => {
-        const qCount = (lesson.questions || "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean).length;
-
+        const qCount = Array.isArray(lesson.mcqQuestions) ? lesson.mcqQuestions.length : 0;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${lesson.title || "-"}</td>
           <td>${lesson.grade || "-"}</td>
           <td>${lesson.packageTitle || "مستقل"}</td>
-          <td>${lesson.duration || "-"}</td>
-          <td>${lesson.videoUrl ? "فيديو ✓" : "بدون فيديو"} / ${lesson.coverUrl ? "غلاف ✓" : "بدون غلاف"}</td>
-          <td>${qCount} سؤال</td>
+          <td>${Number(lesson.accessDays || 7)} أيام</td>
+          <td>${qCount} سؤال MCQ</td>
           <td>
-            <div class="actions">
-              <button type="button" class="btn-edit" data-ledit="${id}">تعديل</button>
-              <button type="button" class="btn-del" data-ldel="${id}">حذف</button>
+            <div class="win10-actions">
+              <button type="button" class="win10-btn" data-ledit="${id}">تعديل</button>
+              <button type="button" class="win10-btn danger" data-ldel="${id}">حذف</button>
             </div>
           </td>
         `;
@@ -629,6 +826,7 @@
           lessonGradeEl.value = lesson.grade || "";
           lessonPackageSelect.value = lesson.packageId || "";
           lessonDurationEl.value = lesson.duration || "";
+          lessonAccessDaysEl.value = lesson.accessDays || 7;
           lessonVideoUrlEl.value = lesson.videoUrl || "";
           lessonCoverUrlEl.value = (lesson.coverUrl || "").startsWith("data:") ? "" : (lesson.coverUrl || "");
           lessonCoverDataUrlEl.value = (lesson.coverUrl || "").startsWith("data:") ? lesson.coverUrl : "";
@@ -638,10 +836,10 @@
           } else {
             lessonCoverPreviewWrap.style.display = "none";
           }
-          lessonQuestionsEl.value = lesson.questions || "";
+          renderMcqBuilder(lesson.mcqQuestions || []);
           lessonFormTitleEl.textContent = `تعديل الدرس: ${lesson.title || ""}`;
           cancelLessonEditBtn.style.display = "inline-flex";
-          window.scrollTo({ top: document.body.scrollHeight / 2, behavior: "smooth" });
+          document.getElementById("box-lessons").scrollIntoView({ behavior: "smooth" });
         };
 
         tr.querySelector(`[data-ldel="${id}"]`).onclick = async () => {
@@ -651,6 +849,144 @@
         };
 
         lessonsTbody.appendChild(tr);
+      });
+    });
+
+    function computeAccountStateLabel(st) {
+      const exp = Number(st.expiresAt || 0);
+      if (exp > 0 && exp <= Date.now()) return "الحساب مغلق";
+      if (st.accountStatus === "locked") return "الحساب مغلق";
+      if (st.accountStatus === "rejected") return "الحساب مرفوض";
+      if (st.accountStatus === "approved") return "الحساب مقبول";
+      return "الحساب قابل للمراجعة";
+    }
+
+    const attemptsPanel = document.getElementById("studentAttemptsPanel");
+    const attemptsHeading = document.getElementById("attemptsStudentHeading");
+    const attemptsList = document.getElementById("attemptsStudentList");
+    document.getElementById("closeAttemptsPanelBtn").onclick = () => {
+      attemptsPanel.style.display = "none";
+    };
+
+    function openStudentAttempts(sid, st) {
+      const attempts = Array.isArray(st.examAttempts) ? st.examAttempts : [];
+      const parentPhoneClean = String(st.parentPhone || "").replace(/\D/g, "");
+      const waTarget = parentPhoneClean
+        ? (parentPhoneClean.startsWith("20") ? parentPhoneClean : "20" + parentPhoneClean)
+        : (String(currentSettings.whatsappPhone || "201143200302").replace(/\D/g, ""));
+
+      attemptsHeading.textContent = `سجل درجات ونتائج الطالب: ${st.name || "طالب"} (${attempts.length} امتحان)`;
+      if (!attempts.length) {
+        attemptsList.innerHTML = `<p style="font-weight:700;">لم يقم هذا الطالب بتسليم أي امتحان بعد.</p>`;
+      } else {
+        attemptsList.innerHTML = attempts.map((att, idx) => {
+          const msg = encodeURIComponent(
+            `السلام عليكم ولي أمر الطالب ${st.name || ""}\n` +
+            `الامتحان: ${att.examTitle || "امتحان"}\n` +
+            `الدرجة: ${att.score} من ${att.total} (${att.passed ? "ناجح" : "يحتاج مراجعة"})\n` +
+            `المدة: ${att.durationLabel || "-"}\n` +
+            `نقاط الضعف والتوضيح: ${att.aiAnalysis || "-"}`
+          );
+          return `
+            <div style="border:1px solid #CBD5E1;background:#FFFFFF;padding:12px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <strong>${idx + 1}. ${att.examTitle || "امتحان"} — ${att.score}/${att.total} (${att.passed ? "ناجح" : "يحتاج مراجعة"})</strong>
+                <span style="font-size:0.85rem;color:#4B5563;">الوقت: ${att.durationLabel || "-"} • ${att.date || ""}</span>
+              </div>
+              <p style="margin:8px 0;white-space:pre-line;font-size:0.9rem;">${att.aiAnalysis || ""}</p>
+              <a href="https://wa.me/${waTarget}?text=${msg}" target="_blank" class="win10-btn primary" style="text-decoration:none;display:inline-block;">
+                إرسال لولي الأمر
+              </a>
+            </div>
+          `;
+        }).join("");
+      }
+      attemptsPanel.style.display = "block";
+      attemptsPanel.scrollIntoView({ behavior: "smooth" });
+    }
+
+    let studentsMap = {};
+    onValue(ref(db, "students"), (snap) => {
+      studentsMap = snap.val() || {};
+      const entries = Object.entries(studentsMap);
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("adminStatStudents").textContent = entries.length;
+      document.getElementById("adminStatToday").textContent = entries.filter(([, st]) => st.lastStudyDate === todayStr || (st.studyDays && st.studyDays[todayStr])).length;
+      document.getElementById("adminStatConsistent").textContent = entries.filter(([, st]) => (Number(st.streakDays) || Object.keys(st.studyDays || {}).length) >= 2).length;
+
+      const enrolledStudentsTbody = document.getElementById("enrolledStudentsTbody");
+      enrolledStudentsTbody.innerHTML = "";
+      if (!entries.length) {
+        enrolledStudentsTbody.innerHTML = `<tr><td colspan="8">لا يوجد طلاب مسجلين بعد.</td></tr>`;
+        return;
+      }
+
+      entries.forEach(([sid, st]) => {
+        const daysCount = Number(st.streakDays) || Object.keys(st.studyDays || {}).length || 0;
+        const stateText = computeAccountStateLabel(st);
+        const credits = Number(st.credits ?? 1);
+        const curStatus = st.accountStatus || "review";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${st.name || st.email || "طالب"}</td>
+          <td>${st.phone || "-"}</td>
+          <td>${st.parentPhone || "-"}</td>
+          <td>${credits}</td>
+          <td>
+            <select class="st-status-select" data-st-status="${sid}" style="width:auto;padding:4px 8px;margin:0;">
+              <option value="approved" ${curStatus === "approved" ? "selected" : ""}>الحساب مقبول</option>
+              <option value="review" ${curStatus === "review" ? "selected" : ""}>الحساب قابل للمراجعة</option>
+              <option value="rejected" ${curStatus === "rejected" ? "selected" : ""}>الحساب مرفوض</option>
+              <option value="locked" ${curStatus === "locked" ? "selected" : ""}>الحساب مغلق</option>
+            </select>
+            <div style="font-size:0.8rem;" class="${stateText === "الحساب مقبول" ? "win10-on" : "win10-off"}">${stateText}</div>
+          </td>
+          <td>${st.lastStudyDate || "-"}</td>
+          <td>${daysCount} يوم</td>
+          <td>
+            <div class="win10-actions">
+              <button type="button" class="win10-btn primary" data-inc="${sid}">+1 مفتاح</button>
+              <button type="button" class="win10-btn" data-dec="${sid}">-1 مفتاح</button>
+              <button type="button" class="win10-btn" data-attempts="${sid}">الدرجات والنتائج</button>
+              <button type="button" class="win10-btn danger" data-delst="${sid}">حذف الحساب</button>
+            </div>
+          </td>
+        `;
+
+        tr.querySelector(`[data-st-status="${sid}"]`).onchange = async (e) => {
+          const nextSt = e.target.value;
+          await update(ref(db, `students/${sid}`), {
+            accountStatus: nextSt,
+            expiresAt: nextSt === "approved" ? Date.now() + 30 * 86400000 : (nextSt === "locked" ? Date.now() - 1000 : Number(st.expiresAt || 0))
+          });
+        };
+
+        tr.querySelector(`[data-inc="${sid}"]`).onclick = async () => {
+          await update(ref(db, `students/${sid}`), {
+            credits: credits + 1,
+            accountStatus: "approved"
+          });
+        };
+
+        tr.querySelector(`[data-dec="${sid}"]`).onclick = async () => {
+          await update(ref(db, `students/${sid}`), {
+            credits: Math.max(0, credits - 1)
+          });
+        };
+
+        tr.querySelector(`[data-attempts="${sid}"]`).onclick = () => {
+          openStudentAttempts(sid, st);
+        };
+
+        tr.querySelector(`[data-delst="${sid}"]`).onclick = async () => {
+          if (confirm(`هل تريد حذف حساب الطالب (${st.name || "طالب"}) نهائيًا؟`)) {
+            await remove(ref(db, `students/${sid}`));
+          }
+        };
+
+        enrolledStudentsTbody.appendChild(tr);
       });
     });
 
@@ -665,7 +1001,7 @@
 
       Object.entries(data).reverse().forEach(([id, order]) => {
         const receiptCell = order.receiptDataUrl
-          ? `<a href="${order.receiptDataUrl}" target="_blank" style="color:#A78BFA; font-weight:700;">عرض الإيصال</a>`
+          ? `<a href="${order.receiptDataUrl}" target="_blank" style="color:#0F6CBD;font-weight:800;">عرض الإيصال</a>`
           : "لا يوجد";
 
         const tr = document.createElement("tr");
@@ -673,56 +1009,52 @@
           <td>${order.studentName || "-"}</td>
           <td>${order.studentPhone || "-"}</td>
           <td>${order.parentPhone || "-"}</td>
-          <td>${order.packageTitle || "-"} (${Number(order.price) || 0} جنيه)</td>
+          <td>${order.packageTitle || "-"}</td>
           <td>${receiptCell}</td>
           <td>${order.status || "بانتظار الموافقة"}</td>
           <td>
-            <div class="actions">
-              <button type="button" class="btn-save" data-approve="${id}">موافقة وتفعيل</button>
-              <button type="button" class="btn-del" data-rm="${id}">حذف</button>
+            <div class="win10-actions">
+              <button type="button" class="win10-btn primary" data-approve="${id}">تفعيل الحساب</button>
+              <button type="button" class="win10-btn danger" data-rm="${id}">حذف</button>
             </div>
           </td>
         `;
 
         tr.querySelector(`[data-approve="${id}"]`).onclick = async () => {
-          await update(ref(db, `orders/${id}`), { status: "تمت الموافقة والتفعيل" });
+          const durVal = Math.max(1, Number(document.getElementById("approveDurationValue").value) || 30);
+          const durUnit = document.getElementById("approveDurationUnit").value || "days";
+          const ms = durUnit === "minutes" ? durVal * 60000 : durVal * 86400000;
+          const expiresAt = Date.now() + ms;
+
+          await update(ref(db, `orders/${id}`), {
+            status: `مفعل (${durVal} ${durUnit === "minutes" ? "دقيقة" : "يوم"})`
+          });
+
+          const targetKey = order.studentKey || ("phone_" + String(order.studentPhone || "").replace(/\D/g, ""));
+          if (targetKey) {
+            const st = studentsMap[targetKey] || {};
+            const addKeys = order.offerKind === "keys" ? Math.max(1, Number(order.keysCount || 1)) : 0;
+            const nextBundles = { ...(st.unlockedBundles || {}) };
+            if (order.offerKind !== "keys" && order.offerId) nextBundles[order.offerId] = true;
+
+            await update(ref(db, `students/${targetKey}`), {
+              name: order.studentName || st.name || "",
+              phone: order.studentPhone || st.phone || "",
+              parentPhone: order.parentPhone || st.parentPhone || "",
+              accountStatus: "approved",
+              expiresAt,
+              credits: Number(st.credits ?? 1) + addKeys,
+              unlockedBundles: nextBundles
+            });
+          }
         };
+
         tr.querySelector(`[data-rm="${id}"]`).onclick = async () => {
           if (confirm("حذف هذا الطلب؟")) {
             await remove(ref(db, `orders/${id}`));
           }
         };
         ordersTbody.appendChild(tr);
-      });
-    });
-
-    const enrolledStudentsTbody = document.getElementById("enrolledStudentsTbody");
-    onValue(ref(db, "students"), (snap) => {
-      const data = snap.val() || {};
-      const entries = Object.values(data);
-      const todayStr = new Date().toISOString().slice(0, 10);
-
-      document.getElementById("adminStatStudents").textContent = entries.length;
-      document.getElementById("adminStatToday").textContent = entries.filter((st) => st.lastStudyDate === todayStr || (st.studyDays && st.studyDays[todayStr])).length;
-      document.getElementById("adminStatConsistent").textContent = entries.filter((st) => (Number(st.streakDays) || Object.keys(st.studyDays || {}).length) >= 2).length;
-
-      enrolledStudentsTbody.innerHTML = "";
-      if (!entries.length) {
-        enrolledStudentsTbody.innerHTML = `<tr><td colspan="5">لا يوجد طلاب مشتركين مسجلين بعد.</td></tr>`;
-        return;
-      }
-
-      entries.forEach((st) => {
-        const daysCount = Number(st.streakDays) || Object.keys(st.studyDays || {}).length || 1;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${st.name || st.email || "طالب"}</td>
-          <td>${st.phone || "-"}</td>
-          <td>${st.packageTitle || "-"}</td>
-          <td>${st.lastStudyDate || "-"}</td>
-          <td>${daysCount} يوم</td>
-        `;
-        enrolledStudentsTbody.appendChild(tr);
       });
     });
   </script>

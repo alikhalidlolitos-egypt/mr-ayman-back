@@ -1,104 +1,219 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 * {
   box-sizing: border-box;
   font-family: 'Cairo', sans-serif;
 }
 
-body {
+body.win10-admin-body {
   margin: 0;
-  background: #0F0A1A;
-  color: #F5F3FF;
+  background: #F3F3F3;
+  color: #1A1A1A;
   line-height: 1.6;
 }
 
-.wrap {
-  max-width: 1120px;
+.win10-shell {
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 24px 16px 50px;
+  padding: 24px 16px 60px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.topbar {
+.win10-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  background: #1B1230;
-  border: 2px solid #7C3AED;
-  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 1px solid #D6D6D6;
+  padding: 18px 22px;
 }
 
-.card {
-  background: #1B1230;
-  border: 2px solid #4C1D95;
+.win10-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #111827;
+}
+
+.win10-header p {
+  margin: 2px 0 0;
+  color: #4B5563;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.win10-back-link {
+  text-decoration: none;
+  background: #0F6CBD;
+  color: #FFFFFF;
+  padding: 9px 16px;
+  font-weight: 800;
+  border: 1px solid #0B5394;
+}
+
+.win10-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.win10-tile {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-right: 5px solid #0F6CBD;
+  padding: 18px;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.win10-tile:hover {
+  background: #EBF4FC;
+  transform: translateY(-2px);
+}
+
+.win10-tile-icon {
+  font-size: 1.4rem;
+}
+
+.win10-tile-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #111827;
+}
+
+.win10-tile-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.win10-panel {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
   padding: 20px;
 }
 
-h1, h2 {
-  margin: 0 0 12px;
-  color: #DDD6FE;
+.win10-panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #111827;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E5E7EB;
 }
 
-.grid {
+.win10-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
 }
 
-label {
+.win10-panel label {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #C4B5FD;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1F2937;
   margin-bottom: 10px;
 }
 
-input, select, textarea {
+.win10-panel input,
+.win10-panel select,
+.win10-panel textarea {
   width: 100%;
-  padding: 10px;
+  padding: 9px 11px;
   margin-top: 4px;
-  border: 2px solid #5B21B6;
-  background: #0F0A1A;
-  color: #fff;
+  border: 1px solid #9CA3AF;
+  background: #FFFFFF;
+  color: #111827;
+  font-weight: 700;
 }
 
-input[type="color"] {
-  height: 44px;
-  padding: 3px;
+.win10-panel input[type="color"] {
+  height: 42px;
+  padding: 2px;
   cursor: pointer;
 }
 
-.actions {
+.win10-check {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding-top: 22px;
+}
+
+.win10-check input {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+.win10-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-button, .link-btn {
-  padding: 9px 14px;
-  border: 2px solid #000;
+.win10-btn {
+  padding: 9px 15px;
+  border: 1px solid #9CA3AF;
+  background: #F3F4F6;
+  color: #111827;
   font-weight: 800;
   cursor: pointer;
-  color: #fff;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
 }
 
-.btn-save { background: #7C3AED; }
-.btn-edit { background: #D97706; }
-.btn-toggle { background: #0284C7; }
-.btn-del { background: #DC2626; }
-.btn-cancel { background: #475569; }
-.btn-back { background: #16A34A; }
+.win10-btn:hover {
+  background: #E5E7EB;
+}
 
-.table-wrap {
+.win10-btn.primary {
+  background: #0F6CBD;
+  border-color: #0B5394;
+  color: #FFFFFF;
+}
+
+.win10-btn.primary:hover {
+  background: #0B5394;
+}
+
+.win10-btn.danger {
+  background: #DC2626;
+  border-color: #991B1B;
+  color: #FFFFFF;
+}
+
+.win10-status {
+  margin-top: 8px;
+  font-weight: 800;
+  color: #0F6CBD;
+}
+
+.win10-mcq-box {
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.mcq-item-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.win10-table-wrap {
   overflow-x: auto;
+  margin-top: 14px;
 }
 
 table {
@@ -108,10 +223,49 @@ table {
 }
 
 th, td {
-  padding: 11px;
-  border-bottom: 1px solid #4C1D95;
+  padding: 10px 12px;
+  border-bottom: 1px solid #E5E7EB;
   vertical-align: middle;
 }
 
-.on { color: #4ADE80; font-weight: 800; }
-.off { color: #F87171; font-weight: 800; }
+th {
+  background: #F9FAFB;
+  font-weight: 900;
+  color: #111827;
+}
+
+.win10-on {
+  color: #15803D;
+  font-weight: 900;
+}
+
+.win10-off {
+  color: #B91C1C;
+  font-weight: 900;
+}
+
+.win10-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.win10-stat-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-top: 4px solid #0F6CBD;
+  padding: 14px;
+  text-align: center;
+}
+
+.win10-stat-card span {
+  display: block;
+  font-weight: 800;
+  color: #4B5563;
+}
+
+.win10-stat-card strong {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #0F6CBD;
+}
